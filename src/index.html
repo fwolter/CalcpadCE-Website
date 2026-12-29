@@ -56,7 +56,8 @@
         }
 
         .btn-download {
-            background: var(--color-bg-dark);
+            background: var(--color-accent);
+            box-shadow: 0 0.25rem 0.75rem #006db030;
             color: var(--color-white);
             text-decoration: none;
             display: inline-flex;
@@ -66,17 +67,19 @@
             font-family: inherit;
             font-size: 0.9rem;
             font-weight: 600;
-            border-radius: 0.375rem;
+            border-radius: 0.625rem;
             padding: 0.875rem 1.25rem;
             margin-top: 1rem;
             transition: var(--transition);
         }
 
         .hero {
-            padding: clamp(3rem, 6vw, 6rem) max(1.5rem, (100% - 74rem) / 2);
+            position: relative;
+            isolation: isolate;
+            overflow: clip;
+            padding: clamp(3rem, 6vw, 4.5rem) max(1.5rem, (100% - 74rem) / 2);
             border-top: 0;
-            background: url("curves.svg") center bottom / 100% 100% no-repeat,
-                radial-gradient(ellipse at 86% 60%, #bfe7ff, transparent 53%),
+            background: radial-gradient(ellipse at 86% 60%, #bfe7ff, transparent 53%),
                 linear-gradient(110deg, white 20%, #edf7ff);
         }
 
@@ -84,14 +87,13 @@
             display: grid;
             grid-template-columns: 0.88fr 1.12fr;
             align-items: center;
-            gap: clamp(2rem, 4vw, 4rem);
+            gap: 2rem 3.5rem;
             font-size: 1.0625rem;
             line-height: 1.6;
         }
 
-        .intro p:first-child {
-            margin: 0 0 1.25rem;
-            font-size: clamp(2rem, 3.2vw, 2.75rem);
+        .intro h2 {
+            font-size: clamp(1.75rem, 3.15vw, 2.4375rem);
             font-weight: 700;
             letter-spacing: -0.04em;
             line-height: 1.12;
@@ -99,28 +101,51 @@
             color: var(--color-text-heading);
         }
 
-        .intro p:first-child span {
+        .intro h2 span {
+            display: block;
             color: var(--color-accent);
         }
 
-        .intro p:first-child span,
+        .intro h2+p {
+            margin: 1rem 0 0;
+        }
+
         .fork-note a {
             white-space: nowrap;
         }
 
         .intro .fork-note {
-            margin: 1.125rem 0 0;
+            margin: 1rem 0 0;
             color: #53647a;
             font-size: var(--font-small);
             text-wrap: balance;
         }
 
         .intro>button {
+            position: relative;
             min-width: 0;
             border-radius: 0.625rem;
-            cursor: zoom-in;
+            cursor: pointer;
             box-shadow: 0 1.5rem 3.5rem -1rem #00478240, 0 0.25rem 0.875rem #00478212;
             transition: box-shadow 0.2s;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            max-width: 96rem;
+            margin-inline: auto;
+            background: url("gears.svg") center top / 17rem auto no-repeat,
+                url("truss.svg") 85% calc(100% - 0.5rem) / min(100%, 24rem) auto no-repeat,
+                url("resistor.svg") 86% top / 10rem auto no-repeat,
+                linear-gradient(to right, #006db010 1px, transparent 1px) center / 3rem 3rem,
+                linear-gradient(#006db010 1px, transparent 1px) center / 3rem 3rem;
+            mask-image: linear-gradient(to right, transparent, black 10% 90%, transparent),
+                linear-gradient(transparent, black 6%, #0005 24% 76%, black 94%, transparent);
+            mask-composite: intersect;
+            pointer-events: none;
         }
 
         .intro>button:hover {
@@ -135,30 +160,30 @@
         }
 
         .intro-actions {
+            position: relative;
             display: flex;
             flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-top: 1.5rem;
+            gap: 1.25rem;
+            margin-top: 1.75rem;
+        }
+
+        @media (min-width: 72em) {
+            .intro-actions::after {
+                content: "";
+                position: absolute;
+                inset: -0.5rem auto -0.5rem 24.25rem;
+                transform: translateY(-1.055rem);
+                width: 15rem;
+                pointer-events: none;
+                background: url("angle.svg") center / contain no-repeat;
+                mask-image: linear-gradient(to right, #0006, black 50%);
+            }
         }
 
         .intro-actions .btn-download {
             margin-top: 0;
             align-self: stretch;
             justify-content: center;
-            border-radius: 0.625rem;
-        }
-
-        .intro-actions .btn-download:first-child {
-            background: var(--color-accent);
-            box-shadow: 0 0.25rem 0.75rem #006db030;
-        }
-
-        .intro-actions .btn-download:first-child:hover {
-            background: #00538a;
-        }
-
-        .intro-actions .btn-secondary {
-            gap: 0.5rem;
         }
 
         .intro-actions .btn-download span {
@@ -171,6 +196,10 @@
         }
 
         .btn-download:hover {
+            background: #00538a;
+        }
+
+        .btn-secondary:hover {
             background: var(--color-accent);
             color: var(--color-white);
             border-color: var(--color-accent);
@@ -179,8 +208,16 @@
         .btn-download img {
             width: 1rem;
             height: 1rem;
+        }
+
+        .btn-download:not(.btn-secondary) img,
+        .btn-secondary:hover img {
             filter: grayscale(1) brightness(0.6) contrast(1000) invert(1);
             mix-blend-mode: lighten;
+        }
+
+        .desktop-downloads select {
+            margin-bottom: 1.5rem;
         }
 
         .desktop-downloads .btn-download {
@@ -188,7 +225,9 @@
         }
 
         .btn-secondary {
+            gap: 0.5rem;
             background: var(--color-white);
+            box-shadow: none;
             color: var(--color-text);
             border: 1px solid #bacdde;
         }
@@ -670,9 +709,13 @@
 
         /* Responsive */
         @media (max-width: 56em) {
+            .hero::before {
+                background-position: center top, center calc(100% - 0.25rem), right top, center, center;
+                background-size: 12rem auto, min(100%, 20rem) auto, 0 0, 3rem 3rem, 3rem 3rem;
+            }
+
             .hero {
                 padding-inline: max(1.5rem, (100% - 40rem) / 2);
-                background-size: 160% 58%, auto, auto;
             }
 
             .intro {
@@ -682,7 +725,13 @@
             }
 
             .intro-actions {
-                justify-content: center;
+                width: fit-content;
+                gap: 0.875rem;
+                margin-inline: auto;
+            }
+
+            .intro-actions .btn-download {
+                flex: 1 0 auto;
             }
         }
 
@@ -719,7 +768,7 @@
         }
 
         @media (max-width: 30em) {
-            .intro p:first-child {
+            .intro h2 {
                 font-size: clamp(1.625rem, 7.5vw, 2rem);
             }
 
@@ -738,11 +787,6 @@
             }
         }
 
-        @media (max-width: 24em) {
-            .intro-actions .btn-download {
-                width: 100%;
-            }
-        }
     </style>
 </head>
 
@@ -790,7 +834,7 @@
         <section class="hero" aria-label="About CalcpadCE">
             <div class="intro">
                 <div>
-                    <p>CalcpadCE is a free, <span>open-source</span> tool for mathematical and engineering calculations.</p>
+                    <h2>An open-source math editor <span>for engineers.</span></h2>
                     <p>Write your formulas in a simple, readable syntax and get beautifully rendered output with plots, diagrams, and formatted results in real time.</p>
                     <div class="intro-actions">
                         <a href="#downloads" class="btn-download">Download <span aria-hidden="true">&#x2B07;&#xFE0E;</span></a>
@@ -947,7 +991,7 @@
                     </div>
                     <h3>CalcpadCE for Visual Studio Code</h3>
                     <p>The community-driven Visual Studio Code extension bringing CalcpadCE to your favorite editor. Cross-platform, actively developed, and open source.</p>
-                    <a href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/vscode-calcpad-{{VERSION}}.vsix" class="btn-download"><img aria-hidden="true" src="icons/vscode.svg" alt=""> Get
+                    <a href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/vscode-calcpad-{{VERSION}}.vsix" class="btn-download btn-secondary"><img aria-hidden="true" src="icons/vscode.svg" alt=""> Get
                         VSC Extension</a>
                 </div>
             </div>

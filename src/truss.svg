@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 56" fill="none" stroke="#006db0" stroke-linejoin="round" stroke-width="1.5">
+    <defs>
+        <g id="bay">
+            <path vector-effect="non-scaling-stroke" d="M0 0l32-40 32 40H0M32-40h64"/>
+            <circle vector-effect="non-scaling-stroke" r="2.5"/>
+            <circle vector-effect="non-scaling-stroke" cx="32" cy="-40" r="2.5"/>
+        </g>
+    </defs>
+    <g transform="translate(13 40) scale(.7)" opacity=".32" fill="#eff9ff">
+        <use href="#bay"/>
+        <use href="#bay" x="64"/>
+        <use href="#bay" x="128"/>
+        <use href="#bay" x="192"/>
+        <use href="#bay" x="256"/>
+        <use href="#bay" x="320"/>
+        <use href="#bay" x="384"/>
+        <path vector-effect="non-scaling-stroke" d="M448 0l32-40 32 40H448M0 0l-8 12H8ZM512 0l-8 12h16Z" fill="none"/>
+        <circle vector-effect="non-scaling-stroke" cx="448" r="2.5"/>
+        <circle vector-effect="non-scaling-stroke" cx="480" cy="-40" r="2.5"/>
+        <circle vector-effect="non-scaling-stroke" cx="512" r="2.5"/>
+    </g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 272 64" fill="none" stroke="#006db0" stroke-linejoin="round" stroke-width="1.5">
+    <defs>
+        <path vector-effect="non-scaling-stroke" id="tooth" d="M-11.39-42.5Q-7-43.7-5.8-43.6L-3.8-53H3.8L5.8-43.6Q7-43.7 11.39-42.5"/>
+        <g id="quarter">
+            <use href="#tooth"/>
+            <use href="#tooth" transform="rotate(30)"/>
+            <use href="#tooth" transform="rotate(60)"/>
+        </g>
+        <g id="gear">
+            <use href="#quarter"/>
+            <use href="#quarter" transform="rotate(90)"/>
+            <use href="#quarter" transform="rotate(180)"/>
+            <use href="#quarter" transform="rotate(270)"/>
+            <circle vector-effect="non-scaling-stroke" r="33"/>
+            <circle vector-effect="non-scaling-stroke" r="15"/>
+            <circle vector-effect="non-scaling-stroke" r="10"/>
+        </g>
+    </defs>
+    <g transform="translate(148 18) scale(.75)" opacity=".32">
+        <use href="#gear"/>
+        <use href="#gear" transform="translate(98 0) rotate(15)"/>
+    </g>
+</svg>
