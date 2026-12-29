@@ -350,6 +350,63 @@
             text-align: center;
         }
 
+        #why {
+            padding: clamp(2.5rem, 5vw, 4rem) max(1.5rem, (100% - 60rem) / 2);
+            text-wrap: pretty;
+        }
+
+        #why .col-2 {
+            gap: 2rem clamp(2rem, 5vw, 4rem);
+        }
+
+        #why .col-2 > :last-child {
+            flex-grow: 1.25;
+        }
+
+        #why h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            letter-spacing: -0.025em;
+            line-height: 1.25;
+        }
+
+        #why svg {
+            flex: none;
+            color: var(--color-accent);
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.75;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        #why h3 svg {
+            width: 2.75rem;
+            height: 2.75rem;
+            padding: 0.625rem;
+            background: #eaf5ff;
+            border-radius: 0.875rem;
+        }
+
+        #why p {
+            margin: 1rem 0 0;
+        }
+
+        #why .verification-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.875rem;
+            margin-top: 2rem;
+            padding: 1rem 1.25rem;
+            background: #f3f8fd;
+            color: #43566c;
+            border-radius: 0.75rem;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            text-wrap: balance;
+        }
+
         .highlights {
             text-align: center;
         }
@@ -998,23 +1055,41 @@
             <h2>Why CalcpadCE?</h2>
             <div class="col-2">
                 <div>
-                    <h3>Quality and testing</h3>
+                    <h3>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2 3.5 5.5V11c0 5 3.5 8.5 8.5 11 5-2.5 8.5-6 8.5-11V5.5Z"/>
+                            <path d="m8 11.5 2.75 2.75L16 9"/>
+                        </svg>
+                        Quality and testing
+                    </h3>
                     <p>CalcpadCE is maintained by engineers who use it every day on real projects where safety is critical.
                         We depend on its results ourselves, so we have every reason to keep its quality high.</p>
-                    <p>Every code change is checked by thousands of automated tests.
+                    <p>Every code change is checked by <strong>thousands of automated tests</strong>.
                         We also compare the reports from hundreds of example calculations before and after each change, so any unexpected difference is flagged for review.</p>
-                    <p>While we are dedicated to providing a quality product, CalcpadCE is a free and open-source tool and is provided without warranty.
-                        As with any engineering tool, the engineer is responsible for verifying the results.</p>
                 </div>
                 <div>
-                    <h3>AI is optional</h3>
-                    <p>CalcpadCE is designed for people first.
+                    <h3>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="9" cy="8" r="4"/>
+                            <path d="M2 21v-1a7 5 0 0 1 14 0v1M18.5 2q0 4 4 4-4 0-4 4 0-4-4-4 4 0 4-4Z"/>
+                        </svg>
+                        AI is optional
+                    </h3>
+                    <p>CalcpadCE is designed for <strong>people first</strong>.
                         Every feature works, and is meant to be easy to use and understand, without AI.</p>
                     <p>If you do want to use AI, CalcpadCE files are plain text, so language models can read and write them with little extra context.
                         AI can help answer questions about the software, troubleshoot errors, generate diagrams, fill in inputs from external sources, and draft prototype calculations.
                         Calculations remain readable and show each step, so you can check AI-generated work the same way you would check a colleague's.</p>
                 </div>
             </div>
+            <p class="verification-note">
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9.5"/>
+                    <path d="M12 11v5m0-9v.25"/>
+                </svg>
+                <span>While we are dedicated to providing a quality product, CalcpadCE is a free and open-source tool and is provided without warranty.
+                    As with any engineering tool, the engineer is responsible for verifying the results.</span>
+            </p>
         </section>
 
         <section class="highlights">
