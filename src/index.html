@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CalcpadCE – Open-Source Alternative to Calcpad</title>
+    <title>CalcpadCE 8 is out!</title>
     <link rel="icon" type="image/png" href="/icons/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/icons/logo.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -370,6 +370,135 @@
 
         section:has(:is(.card, .col-2)) h2 {
             text-align: center;
+        }
+
+        .highlights {
+            text-align: center;
+        }
+
+        .highlights .btn-download {
+            gap: 0.375rem;
+            padding-inline: 2rem;
+        }
+
+        .highlights .btn-download span {
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2rem;
+            margin: 2rem 0 1rem;
+            text-align: start;
+        }
+
+        .feature-grid article {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feature-grid p {
+            margin: 0.4rem 0 1rem;
+        }
+
+        .feature-grid figure {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: auto;
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+
+        .feature-grid img {
+            width: 100%;
+            height: auto;
+            min-width: 0;
+        }
+
+        .keywords-preview {
+            position: relative;
+        }
+
+        .tabs-preview img,
+        .linter-preview img {
+            aspect-ratio: 820 / 201;
+            object-fit: cover;
+            object-position: left;
+        }
+
+        .tabs-preview img {
+            object-position: 41.5% center;
+            transform: translateY(-2.5%) scale(1.12);
+            transform-origin: top left;
+        }
+
+        .linter-preview img {
+            transform: scale(1.11);
+            transform-origin: top left;
+        }
+
+        .keywords-preview::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            backdrop-filter: blur(1px);
+            opacity: 0.65;
+            mask: linear-gradient(black, black),
+                  linear-gradient(black, black) 6.3% 7% / 14.5% 17% no-repeat,
+                  linear-gradient(black, black) 6.7% 51% / 19.2% 17% no-repeat,
+                  linear-gradient(black, black) 5.6% 73% / 2.8% 17% no-repeat;
+            mask-composite: exclude;
+        }
+
+        .keywords-preview img {
+            aspect-ratio: 806 / 271;
+            object-fit: cover;
+            object-position: 90% center;
+            transform: translateY(6%);
+        }
+
+        article:has(.form-preview) {
+            container-type: inline-size;
+        }
+
+        .feature-grid .form-preview {
+            display: grid;
+            grid-template-columns: 835fr 480fr;
+            height: calc(100cqi * 190 / 1315 - 2px);
+            align-items: start;
+        }
+
+        .form-preview img {
+            object-fit: cover;
+            object-position: 15% center;
+        }
+
+        .form-preview img:first-child {
+            aspect-ratio: 835 / 236;
+            object-position: 23% center;
+            transform: translateY(-9.4%);
+        }
+
+        .form-preview img+img {
+            aspect-ratio: 480 / 236;
+            transform: translateY(-7.3%);
+            border-left: 1px solid var(--color-border);
+        }
+
+        .snippets img,
+        .feature-grid .file-info {
+            aspect-ratio: 1041 / 970;
+            object-fit: cover;
+            object-position: top;
+        }
+
+        .feature-grid .file-info {
+            object-fit: contain;
         }
 
         .card {
@@ -832,6 +961,10 @@
 
         /* Responsive */
         @media (max-width: 48em) {
+            .feature-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
             .editor {
                 grid-template-columns: 1fr;
             }
@@ -1018,6 +1151,71 @@
             </dialog>
         </section>
 
+        <section class="highlights">
+            <h2>CalcpadCE 8 is here! 🚀</h2>
+            <p class="subtitle">We’re thrilled to announce our first major release since the original Calcpad went closed source!</p>
+            <div class="feature-grid">
+                <article>
+                    <h3>A new look, a better experience</h3>
+                    <p>Open worksheets from the new file explorer and drag tabs to view them side by side. Now with native <strong>Linux support</strong>.</p>
+                    <figure class="tabs-preview">
+                        <img src="v8/tabs.avif" width="1091" height="201" loading="lazy" alt="Matrix Operators and Monte Carlo worksheets open in adjacent tabs">
+                    </figure>
+                </article>
+                <article>
+                    <h3>Clearer calculation errors</h3>
+                    <p>Hover over a highlighted error to see what went wrong, or use the Problems panel to jump to it in your worksheet.</p>
+                    <figure class="linter-preview">
+                        <img src="v8/linter.avif" width="1216" height="271" loading="lazy" alt="The editor flags an attempt to add newton metres and metres">
+                    </figure>
+                </article>
+                <article>
+                    <h3>Rename variables in one step</h3>
+                    <p>Rename a variable and update all its references throughout the worksheet without searching for each occurrence.</p>
+                    <figure>
+                        <img src="v8/rename.avif" width="806" height="271" loading="lazy" alt="Inline rename field for the selected variable a_n">
+                    </figure>
+                </article>
+                <article>
+                    <h3>Keyword arguments and defaults</h3>
+                    <p>Give macros and custom functions default parameter values and override them using keyword arguments.</p>
+                    <figure class="keywords-preview">
+                        <img src="v8/func-params.avif" width="796" height="241" loading="lazy" alt="The function f multiplies a by b. Setting b to 4 gives 20, while the default of 2 gives 10.">
+                    </figure>
+                </article>
+                <article>
+                    <h3>Easier input forms with <code>#UI</code></h3>
+                    <p>Add dropdowns, checkboxes, radio buttons and editable grids. Use them inside conditions and loops, with or without units.</p>
+                    <figure class="form-preview">
+                        <img src="v8/ui2.avif" width="926" height="236" loading="lazy" alt="Two #UI lines define a numeric input for a and a checkbox for b">
+                        <img src="v8/ui1.avif" width="561" height="236" loading="lazy" alt="The form shows a set to 5 and a checked box labeled My checkbox">
+                    </figure>
+                </article>
+                <article>
+                    <h3>AI agent chat <span aria-hidden="true">✨</span></h3>
+                    <p>Connect an installed coding agent to the desktop app through the local MCP server. Ask it to check a worksheet and review its suggested edits before applying them.</p>
+                </article>
+                <article>
+                    <h3>Custom shortcuts and snippets</h3>
+                    <p>Assign keyboard shortcuts to your favorite commands and save frequently used formulas as reusable snippets.</p>
+                    <figure class="snippets">
+                        <img src="v8/snippet.avif" width="1041" height="1026" loading="lazy" alt="The custom snippet editor with parameter a and the inserted function f(a)=3*a">
+                    </figure>
+                </article>
+                <article>
+                    <h3>Document properties and PDF preview</h3>
+                    <p>Create professional reports with project and review details. Preview the PDF live as you edit.</p>
+                    <figure>
+                        <img class="file-info" src="v8/metadata.avif" width="977" height="1610" loading="lazy" alt="File Info showing the title, project, author and review details">
+                    </figure>
+                </article>
+            </div>
+            <a class="btn-download" href="#downloads">
+                Download
+                <span aria-hidden="true">&#x2B07;&#xFE0E;</span>
+            </a>
+        </section>
+
         <section class="examples">
             <h2>Examples</h2>
             <p class="subtitle">Real worksheets across maths, physics and engineering. Click a thumbnail to enlarge, follow the link to open the live example.</p>
@@ -1139,7 +1337,7 @@
             </div>
         </section>
 
-        <section>
+        <section id="downloads">
             <h2>Get CalcpadCE for Desktop</h2>
             <div class="col-2">
                 <div class="card desktop-downloads">
@@ -1148,26 +1346,26 @@
                         <img class="linux" aria-hidden="true" src="icons/linux.svg" alt="">
                     </div>
                     <h3>CalcpadCE {{VERSION}}</h3>
-                    <p>Download the native Desktop application. Please note that Linux packages are command-line only.</p>
+                    <p>Choose a desktop package for Windows or Linux.</p>
                     <select id="desktopVariant" aria-label="Desktop package variant">
-                        <option value="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-setup-{{VERSION}}.exe" data-os="windows"
+                        <option value="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-desktop-{{VERSION}}-x64-setup.exe" data-os="windows"
                             data-variant="windows-installer" selected>Windows Installer (64-bit)</option>
                         <option value="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-portable-{{VERSION}}.zip" data-os="windows"
                             data-variant="windows-portable">Windows Portable (64-bit)</option>
-                        <option value="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE.{{VERSION}}.linux-x64.deb" data-os="linux"
-                            data-variant="linux-deb-x64">Debian/Ubuntu (64-bit .deb, command-line)</option>
-                        <option value="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE.{{VERSION}}.linux-arm64.deb" data-os="linux"
-                            data-variant="linux-deb-arm64">Debian/Ubuntu (ARM .deb, command-line)</option>
-                        <option value="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE.{{VERSION}}.linux-x64.rpm" data-os="linux"
-                            data-variant="linux-rpm-x64">CentOS/Fedora (64-bit .rpm, command-line)</option>
-                        <option value="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE.{{VERSION}}.linux-arm64.rpm" data-os="linux"
-                            data-variant="linux-rpm-arm64">CentOS/Fedora (ARM .rpm, command-line)</option>
-                        <option value="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-{{VERSION}}-linux-x64.tar.bz2" data-os="linux"
-                            data-variant="linux-portable-x64">Portable Linux (64-bit .tar.bz2, command-line)</option>
-                        <option value="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-{{VERSION}}-linux-arm64.tar.bz2" data-os="linux"
-                            data-variant="linux-portable-arm64">Portable Linux (ARM .tar.bz2, command-line)</option>
+                        <option value="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-desktop-{{VERSION}}-x64.msi" data-os="windows"
+                            data-variant="windows-msi">Windows MSI (64-bit, requires .NET)</option>
+                        <option value="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-desktop-{{VERSION}}-x86_64.deb" data-os="linux"
+                            data-variant="linux-deb-x64">Debian/Ubuntu (x64 .deb)</option>
+                        <option value="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-desktop-{{VERSION}}-aarch64.deb" data-os="linux"
+                            data-variant="linux-deb-arm64">Debian/Ubuntu (ARM64 .deb)</option>
+                        <option value="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-desktop-{{VERSION}}-x86_64.rpm" data-os="linux"
+                            data-variant="linux-rpm-x64">CentOS/Fedora (x64 .rpm)</option>
+                        <option value="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-desktop-{{VERSION}}-aarch64.rpm" data-os="linux"
+                            data-variant="linux-rpm-arm64">CentOS/Fedora (ARM64 .rpm)</option>
+                        <option value="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-desktop-{{VERSION}}-x86_64.pkg.tar.zst" data-os="linux"
+                            data-variant="linux-arch-x64">Arch Linux (x64 .pkg.tar.zst)</option>
                     </select>
-                    <a id="desktopDownloadBtn" class="btn-download" href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-setup-{{VERSION}}.exe">
+                    <a id="desktopDownloadBtn" class="btn-download" href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-desktop-{{VERSION}}-x64-setup.exe">
                         <img class="windows" aria-hidden="true" src="icons/windows.svg" alt="">
                         <img class="linux" aria-hidden="true" src="icons/linux.svg" alt="">
                         <span class="windows">Download for Windows</span>
@@ -1175,21 +1373,14 @@
                     </a>
                     <noscript>
                         <ul class="desktop-noscript-list">
-                            <li><a href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-setup-{{VERSION}}.exe">Windows Installer (64-bit)</a></li>
-                            <li><a href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-portable-{{VERSION}}.zip">Windows Portable (64-bit)</a>
-                            </li>
-                            <li><a href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE.{{VERSION}}.linux-x64.deb">Debian/Ubuntu (64-bit .deb)</a>
-                            </li>
-                            <li><a href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE.{{VERSION}}.linux-arm64.deb">Debian/Ubuntu (ARM .deb)</a>
-                            </li>
-                            <li><a href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE.{{VERSION}}.linux-x64.rpm">CentOS/Fedora (64-bit .rpm)</a>
-                            </li>
-                            <li><a href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE.{{VERSION}}.linux-arm64.rpm">CentOS/Fedora (ARM .rpm)</a>
-                            </li>
-                            <li><a href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-{{VERSION}}-linux-x64.tar.bz2">Portable Linux (64-bit
-                                    .tar.bz2)</a></li>
-                            <li><a href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-{{VERSION}}-linux-arm64.tar.bz2">Portable Linux (ARM
-                                    .tar.bz2)</a></li>
+                            <li><a href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-desktop-{{VERSION}}-x64-setup.exe">Windows Installer (64-bit)</a></li>
+                            <li><a href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-portable-{{VERSION}}.zip">Windows Portable (64-bit)</a></li>
+                            <li><a href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-desktop-{{VERSION}}-x64.msi">Windows MSI (64-bit, requires .NET)</a></li>
+                            <li><a href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-desktop-{{VERSION}}-x86_64.deb">Debian/Ubuntu (x64 .deb)</a></li>
+                            <li><a href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-desktop-{{VERSION}}-aarch64.deb">Debian/Ubuntu (ARM64 .deb)</a></li>
+                            <li><a href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-desktop-{{VERSION}}-x86_64.rpm">CentOS/Fedora (x64 .rpm)</a></li>
+                            <li><a href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-desktop-{{VERSION}}-aarch64.rpm">CentOS/Fedora (ARM64 .rpm)</a></li>
+                            <li><a href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/CalcpadCE-desktop-{{VERSION}}-x86_64.pkg.tar.zst">Arch Linux (x64 .pkg.tar.zst)</a></li>
                         </ul>
                     </noscript>
                 </div>
@@ -1199,7 +1390,7 @@
                     </div>
                     <h3>CalcpadCE for Visual Studio Code</h3>
                     <p>The community-driven Visual Studio Code extension bringing CalcpadCE to your favorite editor. Cross-platform, actively developed, and open source.</p>
-                    <a href="https://github.com/imartincei/CalcpadCE/releases/tag/vscode-0.1.4" class="btn-download"><img aria-hidden="true" src="icons/vscode.svg" alt=""> Get
+                    <a href="https://github.com/imartincei/CalcpadCE/releases/download/v{{VERSION}}/vscode-calcpad-{{VERSION}}.vsix" class="btn-download"><img aria-hidden="true" src="icons/vscode.svg" alt=""> Get
                         VSC Extension</a>
                 </div>
             </div>
@@ -1477,7 +1668,7 @@
                 const isArm = ua.includes('arm') || ua.includes('aarch64');
 
                 if (isLinux)
-                    selectVariant(isArm ? 'linux-portable-arm64' : 'linux-portable-x64');
+                    selectVariant(isArm ? 'linux-deb-arm64' : 'linux-deb-x64');
                 else if (isWindows)
                     selectVariant('windows-installer');
 
