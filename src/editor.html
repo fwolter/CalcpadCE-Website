@@ -36,7 +36,7 @@
         .btn-ghost {
             background: transparent;
             color: var(--color-text-muted);
-            border: 1px solid var(--color-border);
+            border: 1px solid var(--color-control-border);
         }
 
         .btn-ghost:hover {
@@ -66,7 +66,7 @@
 
         .resize-handle {
             height: 0.375rem;
-            background: var(--color-border);
+            background: var(--color-control-border);
             cursor: ns-resize;
             transition: var(--transition);
         }
@@ -113,12 +113,13 @@
             font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
             font-size: 0.875rem;
             line-height: 1.6;
-            outline: none;
+            outline-offset: -2px;
             tab-size: 4;
         }
 
         textarea::placeholder {
             color: var(--color-text-muted);
+            opacity: 1;
         }
 
         .result-frame {
@@ -234,17 +235,10 @@
             width: 100%;
             padding: 0.3125rem 0.5rem;
             background: var(--color-white);
-            border: 1px solid var(--color-border);
+            border: 1px solid var(--color-control-border);
             border-radius: 0.25rem;
             font-size: 0.8125rem;
             font-family: inherit;
-        }
-
-        .field select:focus,
-        .field input[type="number"]:focus {
-            border-color: var(--color-accent);
-            outline: none;
-            box-shadow: 0 0 0 0.125rem var(--color-accent-ring);
         }
 
         .field-check {
