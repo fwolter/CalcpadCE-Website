@@ -72,12 +72,17 @@
             transition: var(--transition);
         }
 
-        .intro {
+        .col-2.intro {
             align-items: center;
+            padding-top: 0;
         }
 
         .intro p:first-child {
             margin-top: 0;
+            font-size: 1.125rem;
+            font-weight: 600;
+            line-height: 1.45;
+            color: var(--color-text-heading);
         }
 
         .intro>button img {
@@ -88,24 +93,25 @@
             display: flex;
             flex-wrap: wrap;
             gap: 0.75rem;
+            margin-top: 1.5rem;
         }
 
         .intro-actions .btn-download {
-            flex: 0.4 0 auto;
-            gap: 0.5rem;
-            padding-inline: 0.75rem;
             margin-top: 0;
             align-self: stretch;
-            justify-content: center;
         }
 
-        .intro-actions .btn-download:first-child {
-            padding-inline-end: 0.375rem;
+        .intro-actions .btn-secondary {
+            gap: 0.5rem;
         }
 
         .intro-actions .btn-download span {
-            font-size: 1.125rem;
+            font-size: 1.5rem;
             line-height: 1;
+        }
+
+        .intro-actions .btn-secondary span {
+            font-size: 1.125rem;
         }
 
         .btn-download:hover {
@@ -161,12 +167,12 @@
             min-width: min(360px, 100%);
         }
 
-        .col-2:not(:has(.card+.card)) {
+        .col-2:where(:not(:has(.card+.card))) {
             gap: 2rem;
         }
 
         .col-2>button img,
-        .col-2>figure>button img,
+        .examples img,
         .large-number {
             width: 100%;
             border-radius: 0.5rem;
@@ -175,13 +181,13 @@
             transition: border-color 0.15s, box-shadow 0.15s;
         }
 
-        .col-2>figure>button img,
+        .examples img,
         .large-number {
             border: 1px solid var(--color-border);
         }
 
         .col-2 img:hover,
-        .col-2>a:hover {
+        .large-number:hover {
             box-shadow: 0 0.25rem 2rem oklch(0% 0 0 / 0.15);
         }
 
@@ -201,18 +207,26 @@
             cursor: zoom-out;
         }
 
-        .col-2+.col-2 {
-            margin-top: 5rem;
+        .examples .col-2 {
+            align-items: center;
+            gap: 2.5rem 3rem;
+        }
+
+        .examples .col-2+.col-2 {
+            padding-top: 4rem;
+        }
+
+        .examples .col-2>a {
+            flex: 0.85;
+            min-width: min(320px, 100%);
+        }
+
+        .examples img {
+            display: block;
         }
 
         .examples .col-2:nth-child(even) {
             flex-direction: row-reverse;
-        }
-
-        figcaption {
-            font-size: var(--font-small);
-            color: var(--color-text-muted);
-            margin-top: -0.25rem;
         }
 
         .lightbox {
@@ -257,21 +271,11 @@
             text-align: center;
         }
 
-        .highlights .btn-download {
-            gap: 0.375rem;
-            padding-inline: 2rem;
-        }
-
-        .highlights .btn-download span {
-            font-size: 1.5rem;
-            line-height: 1;
-        }
-
         .feature-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 2rem;
-            margin: 2rem 0 1rem;
+            margin-top: 2rem;
             text-align: start;
         }
 
@@ -545,15 +549,8 @@
             transition: translate 0.15s ease;
         }
 
-        .card:hover .inline-cta::after,
-        a.inline-cta:hover::after {
+        .card:hover .inline-cta::after {
             translate: 0.25rem 0;
-        }
-
-        a.inline-cta,
-        a.inline-cta:hover::after {
-            font-size: inherit;
-            text-decoration: none;
         }
 
         /* Footer */
@@ -626,6 +623,12 @@
 
         /* Responsive */
         @media (max-width: 48em) {
+            .examples .col-2>a {
+                flex: 0 0 92%;
+                min-width: 0;
+                margin-inline: auto;
+            }
+
             .feature-grid {
                 grid-template-columns: minmax(0, 1fr);
             }
@@ -652,6 +655,16 @@
         }
 
         @media (max-width: 30em) {
+            .nav-links {
+                display: grid;
+                grid-template-columns: auto 1fr;
+                row-gap: 0.75rem;
+            }
+
+            .nav-links a {
+                padding-inline: 0.25rem;
+            }
+
             .footer-cols {
                 grid-template-columns: 1fr;
             }
@@ -669,6 +682,12 @@
             </div>
         </div>
         <nav class="nav-links">
+            <a href="https://imartincei.github.io/CalcpadCE/">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.4">
+                    <path d="M8 3Q5 1 1 2v11q4-1 7 1 3-2 7-1V2Q11 1 8 3v11" />
+                </svg>
+                Documentation
+            </a>
             <a href="https://github.com/imartincei/CalcpadCE">
                 <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor">
                     <path
@@ -694,17 +713,15 @@
     </header>
 
     <main>
-        <section>
-            <h2>What is CalcpadCE?</h2>
+        <section aria-label="About CalcpadCE">
             <div class="col-2 intro">
                 <div>
-                    <p>CalcpadCE is an open-source tool for mathematical and engineering calculations.
-                        Write your formulas in a simple, readable syntax and get beautifully rendered output with plots, diagrams, and formatted results in real time.
-                        For Desktop, Web and Visual Studio Code.</p>
+                    <p>CalcpadCE is a free, open-source tool for mathematical and engineering calculations.</p>
+                    <p>Write your formulas in a simple, readable syntax and get beautifully rendered output with plots, diagrams, and formatted results in real time.</p>
                     <p>This is a fork of the now <a href="#about">closed-source</a> Calcpad (March 2026).</p>
                     <div class="intro-actions">
-                        <a href="editor.html" class="btn-download">Try it on the web <span aria-hidden="true">🧪</span></a>
-                        <a href="https://imartincei.github.io/CalcpadCE/" class="btn-download btn-secondary">View Documentation</a>
+                        <a href="#downloads" class="btn-download">Download <span aria-hidden="true">&#x2B07;&#xFE0E;</span></a>
+                        <a href="editor.html" class="btn-download btn-secondary">Try the web demo <span aria-hidden="true">🧪</span></a>
                     </div>
                 </div>
                 <button command="show-modal" commandfor="enlarged-screenshot">
@@ -716,6 +733,29 @@
                         <img src="Sample.avif" loading="lazy" alt="Close" />
                     </button>
                 </dialog>
+            </div>
+        </section>
+
+        <section id="why">
+            <h2>Why CalcpadCE?</h2>
+            <div class="col-2">
+                <div>
+                    <h3>Quality and testing</h3>
+                    <p>CalcpadCE is maintained by engineers who use it every day on real projects where safety is critical.
+                        We depend on its results ourselves, so we have every reason to keep its quality high.</p>
+                    <p>Every code change is checked by thousands of automated tests.
+                        We also compare the reports from hundreds of example calculations before and after each change, so any unexpected difference is flagged for review.</p>
+                    <p>While we are dedicated to providing a quality product, CalcpadCE is a free and open-source tool and is provided without warranty.
+                        As with any engineering tool, the engineer is responsible for verifying the results.</p>
+                </div>
+                <div>
+                    <h3>AI is optional</h3>
+                    <p>CalcpadCE is designed for people first.
+                        Every feature works, and is meant to be easy to use and understand, without AI.</p>
+                    <p>If you do want to use AI, CalcpadCE files are plain text, so language models can read and write them with little extra context.
+                        AI can help answer questions about the software, troubleshoot errors, generate diagrams, fill in inputs from external sources, and draft prototype calculations.
+                        Calculations remain readable and show each step, so you can check AI-generated work the same way you would check a colleague's.</p>
+                </div>
             </div>
         </section>
 
@@ -777,132 +817,6 @@
                         <img class="file-info" src="v8/metadata.avif" width="977" height="1610" loading="lazy" alt="File Info showing the title, project, author and review details">
                     </figure>
                 </article>
-            </div>
-            <a class="btn-download" href="#downloads">
-                Download
-                <span aria-hidden="true">&#x2B07;&#xFE0E;</span>
-            </a>
-        </section>
-
-        <section class="examples">
-            <h2>Examples</h2>
-            <p class="subtitle">Real worksheets across mathematics, physics, and engineering.
-                Click a thumbnail to enlarge, follow the link to open the live example.</p>
-            <div class="col-2">
-                <div>
-                    <h3>Getting Started</h3>
-                    <p>Write math the way you'd jot it on paper.
-                        There is intuitive syntax, no formula editor to fight, variables, units and built-in constants just work, and every result updates the moment you change an input.</p>
-                    <a href="https://imartincei.github.io/CalcpadCE/examples/getting-started.html#unit-conversion" class="inline-cta">View unit conversion examples and more</a>
-                </div>
-                <figure>
-                    <button command="show-modal" commandfor="enlarged-getting-started">
-                        <img src="getting-started.avif" loading="lazy"
-                            alt="Enlarge: CalcpadCE source on the left with commented expressions (arithmetic, comparisons, variables, constants, an integral, matrix multiplication) rendered as a formatted worksheet on the right" />
-                    </button>
-                    <dialog id="enlarged-getting-started" class="lightbox" aria-label="Enlarged example screenshot">
-                        <button command="close" commandfor="enlarged-getting-started">
-                            <img src="getting-started.avif" loading="lazy" alt="Close" />
-                        </button>
-                    </dialog>
-                    <figcaption>Easy to use for simple math</figcaption>
-                </figure>
-            </div>
-
-            <div class="col-2">
-                <div>
-                    <h3>Finite Element Analysis</h3>
-                    <p>Plane-stress FEA of a deep beam using rectangular 8-DOF elements, with a partial uniform load and elastic supports modelled by a distributed-stiffness
-                        function. Recovers the 𝜎<sub>𝑥</sub>, 𝜎<sub>𝑦</sub> and 𝜏<sub>𝑥⁢𝑦</sub> stress fields and the deflected shape on a parametric mesh.</p>
-                    <a href="https://imartincei.github.io/CalcpadCE/examples/finite-elements.html" class="inline-cta">View more examples like this</a>
-                </div>
-                <figure>
-                    <button command="show-modal" commandfor="enlarged-deep-beam-fea">
-                        <img src="deep-beam-fea.avif" loading="lazy"
-                            alt="Enlarge: CalcpadCE source defining membrane-force equations on the left, a coloured N_xy stress contour map and the deflected-shape curve of the deep beam on the right" />
-                    </button>
-                    <dialog id="enlarged-deep-beam-fea" class="lightbox" aria-label="Enlarged example screenshot">
-                        <button command="close" commandfor="enlarged-deep-beam-fea">
-                            <img src="deep-beam-fea.avif" loading="lazy" alt="Close" />
-                        </button>
-                    </dialog>
-                    <figcaption>Built for real-world engineering</figcaption>
-                </figure>
-            </div>
-
-            <div class="col-2">
-                <div>
-                    <h3>3D, Plotting, Animating <span title="Animated" aria-label="Animated">🎬</span></h3>
-                    <p>Animate a parametric plot frame by frame: a for loop emits one hidden
-                        div per frame, and a tiny setInterval script cycles through them in the browser. The same pattern works for any time- or parameter-dependent function.</p>
-                    <a href="https://imartincei.github.io/CalcpadCE/examples/3d-plotting-drawing.html" class="inline-cta">View this animation and explore other 3D examples</a>
-                </div>
-                <figure>
-                    <button command="show-modal" commandfor="enlarged-heart">
-                        <img src="heart.avif" loading="lazy"
-                            alt="Enlarge: CalcpadCE source with a #for loop emitting plot frames and a setInterval script on the left, and the rendered heart-shaped sinusoidal curve on the right" />
-                    </button>
-                    <dialog id="enlarged-heart" class="lightbox" aria-label="Enlarged example screenshot">
-                        <button command="close" commandfor="enlarged-heart">
-                            <img src="heart.avif" loading="lazy" alt="Close" />
-                        </button>
-                    </dialog>
-                    <figcaption>Plotting arbitrary curves</figcaption>
-                </figure>
-            </div>
-
-            <div class="col-2">
-                <div>
-                    <h3>Elasticity Analysis <span title="Animated" aria-label="Animated">🎬</span></h3>
-                    <p>Two-DOF elastic pendulum: the rigid rod is replaced by an axial spring of stiffness 𝑘<sub>𝑠</sub>, giving coupled radial and angular equations of motion
-                        with
-                        independent damping factors. RK4 integration drives the SVG animation.</p>
-                    <a href="https://imartincei.github.io/CalcpadCE/examples/pendulums.html#elastic-damped-pendulum" class="inline-cta">View this animation and explore more</a>
-                </div>
-                <figure>
-                    <button command="show-modal" commandfor="enlarged-elastic-pendulum">
-                        <img src="elastic-pendulum.avif" loading="lazy"
-                            alt="Enlarge: Time-series plots of the pendulum angle and spring length on the left, and an SVG rendering of the pendulum tracing its looping trajectory on the right" />
-                    </button>
-                    <dialog id="enlarged-elastic-pendulum" class="lightbox" aria-label="Enlarged example screenshot">
-                        <button command="close" commandfor="enlarged-elastic-pendulum">
-                            <img src="elastic-pendulum.avif" loading="lazy" alt="Close" />
-                        </button>
-                    </dialog>
-                    <figcaption>Elastic Pendulum</figcaption>
-                </figure>
-            </div>
-
-            <div class="col-2">
-                <div>
-                    <h3>Wave Simulation</h3>
-                    <p>The spatial view of the famous Double-Slit Experiment: two coherent point light sources separated by 𝑑 =3 𝜇⁢𝑚 are summed on a 2D grid to plot the full
-                        Ψ⁡(𝑥, 𝑦) field.</p>
-                    <a href="https://imartincei.github.io/CalcpadCE/examples/waves.html#interference-of-light-2-slits-general-view" class="inline-cta">View more examples like
-                        this</a>
-                </div>
-                <figure>
-                    <button command="show-modal" commandfor="enlarged-double-slit">
-                        <img src="double-slit.avif" loading="lazy"
-                            alt="Enlarge: CalcpadCE source defining the two-source wave field on the left, fully formatted derivations of the wave constants, and a 2D intensity heatmap showing the radial interference fringes on the right" />
-                    </button>
-                    <dialog id="enlarged-double-slit" class="lightbox" aria-label="Enlarged example screenshot">
-                        <button command="close" commandfor="enlarged-double-slit">
-                            <img src="double-slit.avif" loading="lazy" alt="Close" />
-                        </button>
-                    </dialog>
-                    <figcaption>Interference of Light</figcaption>
-                </figure>
-            </div>
-
-            <div class="col-2">
-                <div>
-                    <h3>Browse All Examples</h3>
-                    <p>Over 200 ready-to-run examples cover structural and geotechnical engineering, mechanics, physics, mathematics, and more. Open one, tweak the inputs, and make it
-                        yours.</p>
-                    <a href="https://imartincei.github.io/CalcpadCE/examples/areas.html" class="inline-cta">All examples</a>
-                </div>
-                <a href="https://imartincei.github.io/CalcpadCE/examples/areas.html" class="large-number">200+</a>
             </div>
         </section>
 
@@ -966,26 +880,73 @@
             <p class="older-releases">Looking for CalcpadCE 7.x? View the <a href="https://github.com/imartincei/CalcpadCE/releases#release-v7.6.5">GitHub releases</a>.</p>
         </section>
 
-        <section id="why">
-            <h2>Why CalcpadCE?</h2>
+        <section class="examples">
+            <h2>Examples</h2>
+            <p class="subtitle">Real worksheets across mathematics, physics, and engineering.
+                Select a screenshot to open the live example.</p>
             <div class="col-2">
                 <div>
-                    <h3>Quality and testing</h3>
-                    <p>CalcpadCE is maintained by engineers who use it every day on real projects where safety is critical.
-                        We depend on its results ourselves, so we have every reason to keep its quality high.</p>
-                    <p>Every code change is checked by thousands of automated tests.
-                        We also compare the reports from hundreds of example calculations before and after each change, so any unexpected difference is flagged for review.</p>
-                    <p>While we are dedicated to providing a quality product, CalcpadCE is a free and open-source tool and is provided without warranty.
-                        As with any engineering tool, the engineer is responsible for verifying the results.</p>
+                    <h3>Simple and Intuitive</h3>
+                    <p>Write math the way you'd jot it on paper.
+                        There is intuitive syntax, no formula editor to fight, variables, units and built-in constants just work, and every result updates the moment you change an input.</p>
                 </div>
+                <a href="https://imartincei.github.io/CalcpadCE/examples/getting-started.html#calculating">
+                    <img src="getting-started.avif" loading="lazy" alt="Open the Calculating worksheet with arithmetic, comparisons, and variables" />
+                </a>
+            </div>
+
+            <div class="col-2">
                 <div>
-                    <h3>AI is optional</h3>
-                    <p>CalcpadCE is designed for people first.
-                        Every feature works, and is meant to be easy to use and understand, without AI.</p>
-                    <p>If you do want to use AI, CalcpadCE files are plain text, so language models can read and write them with little extra context.
-                        AI can help answer questions about the software, troubleshoot errors, generate diagrams, fill in inputs from external sources, and draft prototype calculations.
-                        Calculations remain readable and show each step, so you can check AI-generated work the same way you would check a colleague's.</p>
+                    <h3>Finite Element Analysis</h3>
+                    <p>Plane-stress FEA of a deep beam using rectangular 8-DOF elements, with a partial uniform load and elastic supports modelled by a distributed-stiffness
+                        function. Recovers the 𝜎<sub>𝑥</sub>, 𝜎<sub>𝑦</sub> and 𝜏<sub>𝑥⁢𝑦</sub> stress fields and the deflected shape on a parametric mesh.</p>
                 </div>
+                <a href="https://imartincei.github.io/CalcpadCE/examples/finite-elements.html#deep-beam-fea">
+                    <img src="deep-beam-fea.avif" loading="lazy" alt="Explore finite element analysis with a deep beam" />
+                </a>
+            </div>
+
+            <div class="col-2">
+                <div>
+                    <h3>3D, Plotting, Animating <span title="Animated" aria-label="Animated">🎬</span></h3>
+                    <p>Animate a parametric plot frame by frame: a for loop emits one hidden
+                        div per frame, and a tiny setInterval script cycles through them in the browser. The same pattern works for any time- or parameter-dependent function.</p>
+                </div>
+                <a href="https://imartincei.github.io/CalcpadCE/examples/3d-plotting-drawing.html#heart-function">
+                    <img src="heart.avif" loading="lazy" alt="View the animated heart curve and other 3D plots" />
+                </a>
+            </div>
+
+            <div class="col-2">
+                <div>
+                    <h3>Elasticity Analysis <span title="Animated" aria-label="Animated">🎬</span></h3>
+                    <p>Two-DOF elastic pendulum: the rigid rod is replaced by an axial spring of stiffness 𝑘<sub>𝑠</sub>, giving coupled radial and angular equations of motion
+                        with
+                        independent damping factors. RK4 integration drives the SVG animation.</p>
+                </div>
+                <a href="https://imartincei.github.io/CalcpadCE/examples/pendulums.html#elastic-damped-pendulum">
+                    <img src="elastic-pendulum.avif" loading="lazy" alt="View the animated elastic damped pendulum" />
+                </a>
+            </div>
+
+            <div class="col-2">
+                <div>
+                    <h3>Wave Simulation</h3>
+                    <p>The spatial view of the famous Double-Slit Experiment: two coherent point light sources separated by 𝑑 =3 𝜇⁢𝑚 are summed on a 2D grid to plot the full
+                        Ψ⁡(𝑥, 𝑦) field.</p>
+                </div>
+                <a href="https://imartincei.github.io/CalcpadCE/examples/waves.html#interference-of-light-2-slits-general-view">
+                    <img src="double-slit.avif" loading="lazy" alt="Explore light interference in the double-slit experiment" />
+                </a>
+            </div>
+
+            <div class="col-2">
+                <div>
+                    <h3>Browse All Examples</h3>
+                    <p>Over 200 ready-to-run examples cover structural and geotechnical engineering, mechanics, physics, mathematics, and more. Open one, tweak the inputs, and make it
+                        yours.</p>
+                </div>
+                <a href="https://imartincei.github.io/CalcpadCE/examples/getting-started.html" class="large-number" aria-label="Browse all 200+ examples">200+</a>
             </div>
         </section>
 
@@ -1030,7 +991,7 @@
         </section>
 
         <section id="about">
-            <h2>What Happened to the Original Calcpad?</h2>
+            <h2>What happened to the original Calcpad?</h2>
             <p>Following a shift to a closed-source model by its original creator, the public GitHub repository for Calcpad was taken offline.</p>
             <p>Our community stepped up to fork the project to continue its open-source development.
                 <strong>CalcpadCE</strong> is a free, community-driven continuation of the software.</p>
