@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Editor | CalcpadCE</title>
+    <link rel="icon" type="image/png" href="/icons/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/icons/logo.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/icons/site.webmanifest" />
+    <meta name="description" content="Try CalcpadCE in your browser. Enter formulas and preview calculations, plots, and formatted results.">
+    <link rel="canonical" href="https://calcpad-ce.org/editor.html">
+    <link rel="stylesheet" href="base.css">
+    <style>
+        .brand {
+            text-decoration: none;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: var(--color-accent);
+            color: var(--color-white);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-accent-hover);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--color-text-muted);
+            border: 1px solid var(--color-border);
+        }
+
+        .btn-ghost:hover {
+            background: var(--color-bg-shaded);
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* Editor layout */
+        .demo-notice {
+            margin: 0;
+            padding: 0.5rem 1rem;
+            background: var(--color-loading-bg);
+            font-size: var(--font-small);
+        }
+
+        .editor {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: calc(100dvh - 11rem);
+            min-height: 12.5rem;
+            overflow: hidden;
+        }
+
+        .resize-handle {
+            height: 0.375rem;
+            background: var(--color-border);
+            cursor: ns-resize;
+            transition: var(--transition);
+        }
+
+        .resize-handle:hover,
+        .resize-handle.active {
+            background: var(--color-accent);
+        }
+
+        .pane {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            border-right: 1px solid var(--color-border);
+        }
+
+        .pane:last-child {
+            border-right: none;
+        }
+
+        .pane-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem 1rem;
+            background: var(--color-bg-shaded);
+            border-bottom: 1px solid var(--color-border);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            flex-shrink: 0;
+        }
+
+        textarea {
+            flex: 1;
+            width: 100%;
+            padding: 1rem;
+            background: var(--color-white);
+            color: var(--color-text);
+            border: none;
+            resize: none;
+            font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            outline: none;
+            tab-size: 4;
+        }
+
+        textarea::placeholder {
+            color: var(--color-text-muted);
+        }
+
+        .result-frame {
+            flex: 1;
+            background: var(--color-white);
+        }
+
+        .result-frame .empty-state {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Status bar */
+        #status {
+            padding: 0.5rem 1rem;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            display: none;
+        }
+
+        #status.success {
+            background: var(--color-success-bg);
+            color: var(--color-success-text);
+        }
+
+        #status.error {
+            background: var(--color-error-bg);
+            color: var(--color-error-text);
+        }
+
+        #status.loading {
+            background: var(--color-loading-bg);
+            color: var(--color-loading-text);
+        }
+
+        /* Settings drawer */
+        .settings-drawer {
+            background: var(--color-bg-shaded);
+            border-top: 1px solid var(--color-border);
+            flex-shrink: 0;
+        }
+
+        .settings-drawer summary {
+            cursor: pointer;
+            padding: 0.625rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            list-style: none;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .settings-drawer summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .settings-drawer summary::before {
+            content: '\25B8';
+            font-size: 0.6875rem;
+        }
+
+        .settings-drawer[open] summary::before {
+            content: '\25BE';
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+            gap: 0.75rem 1.5rem;
+            padding: 0 1rem 1rem;
+        }
+
+        .setting-group {
+            border: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .setting-group legend {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.25rem;
+            border-bottom: 1px solid var(--color-border);
+            width: 100%;
+        }
+
+        .field {
+            margin-bottom: 0.5rem;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .field select,
+        .field input[type="number"] {
+            width: 100%;
+            padding: 0.3125rem 0.5rem;
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: 0.25rem;
+            font-size: 0.8125rem;
+            font-family: inherit;
+        }
+
+        .field select:focus,
+        .field input[type="number"]:focus {
+            border-color: var(--color-accent);
+            outline: none;
+            box-shadow: 0 0 0 0.125rem var(--color-accent-ring);
+        }
+
+        .field-check {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            margin-bottom: 0.375rem;
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+        }
+
+        .field-check input[type="checkbox"] {
+            accent-color: var(--color-accent);
+        }
+
+        .settings-actions {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.25rem 1rem 1rem;
+        }
+
+        @media (max-width: 48em) {
+            header {
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+
+            .editor {
+                height: 70dvh;
+                grid-template-columns: 1fr;
+                grid-template-rows: 1fr 1fr;
+            }
+
+            .pane {
+                border-right: none;
+                border-bottom: 1px solid var(--color-border);
+            }
+
+            .pane:first-child {
+                max-height: 40vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a class="brand" href="./" aria-label="CalcpadCE home">
+            <img src="icons/logo.svg" alt="">
+            <div>
+                <h1>CalcpadCE</h1>
+                <span>Web editor</span>
+            </div>
+        </a>
+        <div class="header-actions">
+            <button onclick="clearInput()" class="btn-ghost">Clear</button>
+            <button onclick="convertToHtml()" class="btn-primary" id="convertBtn">Convert</button>
+        </div>
+    </header>
+
+    <main>
+        <p class="demo-notice" id="demo-notice"><strong>Web demo</strong> · This editor supports a subset of CalcpadCE features.
+            <a href="./#downloads">Download the desktop app</a> for the full experience.</p>
+        <div id="status" style="display: none;"></div>
+
+        <div class="editor">
+            <div class="pane">
+                <div class="pane-header">Input</div>
+                <textarea id="calcpadInput" aria-label="Input" aria-describedby="demo-notice" placeholder="Enter Calcpad expressions..."></textarea>
+            </div>
+            <div class="pane">
+                <div class="pane-header">Result</div>
+                <div class="result-frame" id="resultFrame">
+                    <div class="empty-state">Enter code and press Convert</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="resize-handle" id="resizeHandle" role="separator" aria-label="Resize editor panes" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" tabindex="0"></div>
+
+        <details class="settings-drawer">
+            <summary>Settings</summary>
+            <div class="settings-grid">
+                <fieldset class="setting-group">
+                    <legend>Math</legend>
+                    <div class="field">
+                        <label for="decimals">Decimal Places</label>
+                        <input type="number" id="decimals" min="0" max="15" value="6">
+                    </div>
+                    <div class="field">
+                        <label for="degrees">Angle Units</label>
+                        <select id="degrees">
+                            <option value="0">Radians</option>
+                            <option value="1">Degrees</option>
+                            <option value="2">Gradians</option>
+                        </select>
+                    </div>
+                    <label class="field-check"><input type="checkbox" id="isComplex"> Complex Numbers</label>
+                    <label class="field-check"><input type="checkbox" id="substitute" checked> Substitution</label>
+                    <label class="field-check"><input type="checkbox" id="formatEquations" checked> Format Equations</label>
+                </fieldset>
+
+                <fieldset class="setting-group">
+                    <legend>Plot</legend>
+                    <div class="field">
+                        <label for="colorScale">Color Scale</label>
+                        <select id="colorScale">
+                            <option value="Rainbow" selected>Rainbow</option>
+                            <option value="Gray">Gray</option>
+                            <option value="Terrain">Terrain</option>
+                            <option value="VioletToYellow">Violet to Yellow</option>
+                            <option value="Blues">Blues</option>
+                            <option value="BlueToRed">Blue to Red</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="lightDirection">Light Direction</label>
+                        <select id="lightDirection">
+                            <option value="NorthWest" selected>North West</option>
+                            <option value="North">North</option>
+                            <option value="NorthEast">North East</option>
+                            <option value="East">East</option>
+                            <option value="SouthEast">South East</option>
+                            <option value="South">South</option>
+                            <option value="SouthWest">South West</option>
+                            <option value="West">West</option>
+                        </select>
+                    </div>
+                    <label class="field-check"><input type="checkbox" id="shadows" checked> Shadows</label>
+                    <label class="field-check"><input type="checkbox" id="vectorGraphics"> Vector Graphics</label>
+                </fieldset>
+
+                <fieldset class="setting-group">
+                    <legend>Display</legend>
+                    <div class="field">
+                        <label for="theme">Theme</label>
+                        <select id="theme">
+                            <option value="light" selected>Light</option>
+                            <option value="dark">Dark</option>
+                        </select>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="settings-actions">
+                <button onclick="resetSettings()" class="btn-ghost">Reset Settings</button>
+            </div>
+        </details>
+
+    </main>
+
+    <script>
+        const apiBaseUrl = location.hostname === 'v8.calcpad-ce.org' ? '' : 'https://api.calcpad-ce.org';
+        let _lastLine = -1;
+        let _lastText = '';
+        let _convertTimer = null;
+        let _isConverting = false;
+        function getLineNumber(textarea) {
+            const text = textarea.value.substring(0, textarea.selectionStart);
+            return text.split('\n').length;
+        }
+        function onCursorMove() {
+            const textarea = document.getElementById('calcpadInput');
+            const currentLine = getLineNumber(textarea);
+            const currentText = textarea.value;
+            if (currentLine !== _lastLine && _lastLine !== -1 && currentText !== _lastText) {
+                _lastLine = currentLine;
+                _lastText = currentText;
+                localStorage.setItem('calcpadInput', currentText);
+                scheduleConvert();
+            } else {
+                _lastLine = currentLine;
+            }
+        }
+        function scheduleConvert() {
+            if (_convertTimer) clearTimeout(_convertTimer);
+            _convertTimer = setTimeout(() => {
+                if (!_isConverting) convertToHtml(true);
+            }, 300);
+        }
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = message;
+            statusDiv.className = `status ${type}`;
+            statusDiv.style.display = 'block';
+            if (type === 'success' || type === 'error') {
+                setTimeout(() => {
+                    statusDiv.style.display = 'none';
+                }, 5000);
+            }
+        }
+        function clearStatus() {
+            document.getElementById('status').style.display = 'none';
+        }
+        function getSettingsFromForm() {
+            return {
+                math: {
+                    decimals: parseInt(document.getElementById('decimals').value),
+                    degrees: parseInt(document.getElementById('degrees').value),
+                    isComplex: document.getElementById('isComplex').checked,
+                    substitute: document.getElementById('substitute').checked,
+                    formatEquations: document.getElementById('formatEquations').checked
+                },
+                plot: {
+                    colorScale: document.getElementById('colorScale').value,
+                    lightDirection: document.getElementById('lightDirection').value,
+                    shadows: document.getElementById('shadows').checked,
+                    vectorGraphics: document.getElementById('vectorGraphics').checked,
+                    isAdaptive: true,
+                    screenScaleFactor: 2.0
+                },
+                units: "m",
+                output: {
+                    format: "html"
+                }
+            };
+        }
+        function getTheme() {
+            return document.getElementById('theme').value;
+        }
+        async function convertToHtml(auto) {
+            const input = document.getElementById('calcpadInput').value.trim();
+            if (!input) return;
+            const convertBtn = document.getElementById('convertBtn');
+            const resultFrame = document.getElementById('resultFrame');
+            if (!auto) {
+                convertBtn.disabled = true;
+                convertBtn.textContent = 'Converting...';
+            }
+            _isConverting = true;
+            try {
+                const settings = getSettingsFromForm();
+                const requestBody = {
+                    content: input,
+                    settings: settings,
+                    theme: getTheme()
+                };
+                const response = await fetch(`${apiBaseUrl}/api/calcpad/convert`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`HTTP ${response.status}: ${errorText}`);
+                }
+                const htmlContent = await response.text();
+                const iframe = document.createElement('iframe');
+                iframe.title = 'Calculation result';
+                iframe.style.width = '100%';
+                iframe.style.height = '100%';
+                iframe.style.border = 'none';
+                resultFrame.innerHTML = '';
+                resultFrame.appendChild(iframe);
+                iframe.contentDocument.open();
+                iframe.contentDocument.write(htmlContent);
+                iframe.contentDocument.close();
+                localStorage.setItem('calcpadInput', input);
+            } catch (error) {
+                console.error('Error:', error);
+                const errorDiv = document.createElement('div');
+                errorDiv.style.cssText = 'padding: 1.25rem; color: var(--color-error-text); background: var(--color-error-bg); border-left: 3px solid var(--color-accent); margin: 1rem;';
+                errorDiv.innerHTML = '<strong>Error:</strong> ';
+                errorDiv.appendChild(document.createTextNode(error.message));
+                resultFrame.innerHTML = '';
+                resultFrame.appendChild(errorDiv);
+            } finally {
+                if (!auto) {
+                    convertBtn.disabled = false;
+                    convertBtn.textContent = 'Convert';
+                }
+                _isConverting = false;
+            }
+        }
+        function clearInput() {
+            document.getElementById('calcpadInput').value = '';
+            localStorage.removeItem('calcpadInput');
+            document.getElementById('resultFrame').innerHTML =
+                '<div class="empty-state">Enter code and press Convert</div>';
+            clearStatus();
+        }
+        function resetSettings() {
+            document.getElementById('decimals').value = '6';
+            document.getElementById('degrees').value = '0';
+            document.getElementById('isComplex').checked = false;
+            document.getElementById('substitute').checked = true;
+            document.getElementById('formatEquations').checked = true;
+            document.getElementById('colorScale').value = 'Rainbow';
+            document.getElementById('lightDirection').value = 'NorthWest';
+            document.getElementById('shadows').checked = true;
+            document.getElementById('vectorGraphics').checked = false;
+            document.getElementById('theme').value = 'light';
+            saveSettings();
+            showStatus('Settings reset to defaults', 'success');
+            convertToHtml(true);
+        }
+        const settingIds = ['decimals', 'degrees', 'isComplex', 'substitute', 'formatEquations',
+            'colorScale', 'lightDirection', 'shadows', 'vectorGraphics', 'theme'];
+        function saveSettings() {
+            const settings = {};
+            settingIds.forEach(id => {
+                const el = document.getElementById(id);
+                settings[id] = el.type === 'checkbox' ? el.checked : el.value;
+            });
+            localStorage.setItem('calcpadSettings', JSON.stringify(settings));
+        }
+        function loadSettings() {
+            const stored = localStorage.getItem('calcpadSettings');
+            if (!stored) return;
+            try {
+                const settings = JSON.parse(stored);
+                settingIds.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (id in settings) {
+                        if (el.type === 'checkbox') el.checked = settings[id];
+                        else el.value = settings[id];
+                    }
+                });
+            } catch (e) { /* ignore corrupt data */ }
+        }
+        // Drag-to-resize editor
+        (function () {
+            const handle = document.getElementById('resizeHandle');
+            const editor = document.querySelector('.editor');
+            // Overlay to block iframes from stealing mouse events during drag
+            const overlay = document.createElement('div');
+            overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;cursor:ns-resize;display:none;';
+            document.body.appendChild(overlay);
+            // Restore saved height
+            const savedH = localStorage.getItem('calcpadEditorHeight');
+            if (savedH) editor.style.height = savedH;
+            let startY, startH;
+            handle.addEventListener('mousedown', function (e) {
+                e.preventDefault();
+                startY = e.clientY;
+                startH = editor.offsetHeight;
+                handle.classList.add('active');
+                overlay.style.display = 'block';
+                document.addEventListener('mousemove', onDrag);
+                document.addEventListener('mouseup', stopDrag);
+            });
+            function onDrag(e) {
+                const newH = Math.max(200, startH + e.clientY - startY);
+                editor.style.height = newH + 'px';
+                handle.setAttribute('aria-valuenow', Math.round(newH / window.innerHeight * 100));
+            }
+            function stopDrag() {
+                handle.classList.remove('active');
+                overlay.style.display = 'none';
+                localStorage.setItem('calcpadEditorHeight', editor.style.height);
+                document.removeEventListener('mousemove', onDrag);
+                document.removeEventListener('mouseup', stopDrag);
+            }
+        })();
+        // Load saved input or default, and set up cursor tracking
+        window.onload = function () {
+            loadSettings();
+            const saved = localStorage.getItem('calcpadInput');
+            document.getElementById('calcpadInput').value = saved || 'L = 5m\nF = 5lbf/ft\nM = F*L^2/4\n\n1 + 1\n\nf(x) = x^2 - 5*x + 3\n$Plot{f(x) @ x = -1 : 6}';
+            convertToHtml(true);
+            const textarea = document.getElementById('calcpadInput');
+            _lastText = textarea.value;
+            textarea.addEventListener('keyup', onCursorMove);
+            textarea.addEventListener('mouseup', onCursorMove);
+            // Re-convert and save when any setting changes
+            settingIds.forEach(id => {
+                document.getElementById(id).addEventListener('change', () => {
+                    saveSettings();
+                    convertToHtml(true);
+                });
+            });
+        };
+        // Keyboard shortcut: Ctrl+Enter to convert
+        document.addEventListener('keydown', function (e) {
+            if (e.ctrlKey && e.key === 'Enter') {
+                e.preventDefault();
+                convertToHtml();
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -44,166 +44,15 @@
         }
     }
     </script>
+    <link rel="stylesheet" href="base.css">
     <style>
-        :root {
-            /* Brand / accent */
-            --color-accent: #006DB0;
-            --color-accent-hover: #23A9F2;
-            --color-accent-ring: oklch(56% 0.18 38 / 0.15);
-
-            --color-text-dark-heading: oklch(87% 0.01 258);
-            --color-text-dark: oklch(71% 0.02 261);
-            --color-text-muted: oklch(55% 0.02 264);
-            --color-text: oklch(37% 0.03 260);
-            --color-text-heading: oklch(21% 0.03 265);
-
-            --color-white: oklch(100% 0 0);
-            --color-bg-shaded: oklch(98.5% 0 0);
-            --color-bg-dark: oklch(21% 0.03 265);
-            --color-bg-dark-border: oklch(37% 0.03 260);
-            --color-border: oklch(87% 0.01 258);
-
-            /* Status */
-            --color-success-bg: oklch(98% 0.02 166);
-            --color-success-text: oklch(43% 0.09 167);
-            --color-error-bg: oklch(97% 0.01 17);
-            --color-error-text: oklch(44% 0.16 27);
-            --color-loading-bg: oklch(97% 0.01 255);
-            --color-loading-text: oklch(42% 0.18 266);
-
-            /* Third-party brand */
-            --color-discord: oklch(58% 0.21 274);
-            --color-discord-bg: oklch(96% 0.02 272);
-            --color-forum: oklch(60% 0.13 163);
-            --color-forum-bg: oklch(98% 0.02 166);
-
-            --font-small: 0.8125rem;
-
-            --transition: color 0.15s, background 0.15s;
-        }
-
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            font-size: 0.9375rem;
-            color: var(--color-text);
-            line-height: 1.7;
-            background: var(--color-bg-shaded);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        p {
-            margin-block: 1em;
-        }
-
-        a {
-            color: var(--color-accent);
-        }
-
-        strong {
-            font-weight: 600;
-        }
-
-        select {
-            width: 100%;
-            min-height: 2.75rem;
-            border: 1px solid var(--color-border);
-            border-radius: 0.5rem;
-            background: var(--color-white);
-            font-family: inherit;
-            font-size: var(--font-small);
-            padding: 0.625rem 0.75rem;
-            margin-bottom: 1rem;
-        }
-
         span[title="Animated"] {
             cursor: default;
-        }
-
-        /* Header */
-        header {
-            background: var(--color-white);
-            border-bottom: 1px solid var(--color-border);
-            padding: 0.75rem 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-shrink: 0;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            line-height: initial;
-        }
-
-        .brand img {
-            height: 3em;
-        }
-
-        .brand h1 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--color-text-heading);
-            letter-spacing: -0.02em;
-        }
-
-        .brand span {
-            font-size: var(--font-small);
-            color: var(--color-text-muted);
-            font-weight: 400;
-        }
-
-        .header-actions {
-            display: flex;
-            gap: 0.5rem;
-            align-items: center;
-        }
-
-        /* Buttons */
-        button {
-            font-family: inherit;
-            font-size: var(--font-small);
-            font-weight: 600;
-            border: none;
-            border-radius: 0.375rem;
-            padding: 0.5rem 1rem;
-            cursor: pointer;
-            transition: var(--transition);
         }
 
         button:has(img) {
             background: inherit;
             padding: 0;
-        }
-
-        .btn-primary {
-            background: var(--color-accent);
-            color: var(--color-white);
-        }
-
-        .btn-primary:hover {
-            background: var(--color-accent-hover);
-        }
-
-        .btn-ghost {
-            background: transparent;
-            color: var(--color-text-muted);
-            border: 1px solid var(--color-border);
-        }
-
-        .btn-ghost:hover {
-            background: var(--color-bg-shaded);
         }
 
         .btn-download {
@@ -223,8 +72,40 @@
             transition: var(--transition);
         }
 
-        .btn-download+.btn-download {
-            margin-left: 1.5rem;
+        .intro {
+            align-items: center;
+        }
+
+        .intro p:first-child {
+            margin-top: 0;
+        }
+
+        .intro>button img {
+            display: block;
+        }
+
+        .intro-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .intro-actions .btn-download {
+            flex: 0.4 0 auto;
+            gap: 0.5rem;
+            padding-inline: 0.75rem;
+            margin-top: 0;
+            align-self: stretch;
+            justify-content: center;
+        }
+
+        .intro-actions .btn-download:first-child {
+            padding-inline-end: 0.375rem;
+        }
+
+        .intro-actions .btn-download span {
+            font-size: 1.125rem;
+            line-height: 1;
         }
 
         .btn-download:hover {
@@ -277,7 +158,7 @@
 
         .col-2>* {
             flex: 1;
-            min-width: 360px;
+            min-width: min(360px, 100%);
         }
 
         .col-2:not(:has(.card+.card)) {
@@ -548,222 +429,6 @@
             color: var(--color-accent);
         }
 
-        button:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        /* Editor layout */
-        .editor {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            height: 60vh;
-            min-height: 12.5rem;
-            overflow: hidden;
-        }
-
-        .resize-handle {
-            height: 0.375rem;
-            background: var(--color-border);
-            cursor: ns-resize;
-            transition: var(--transition);
-        }
-
-        .resize-handle:hover,
-        .resize-handle.active {
-            background: var(--color-accent);
-        }
-
-        .pane {
-            display: flex;
-            flex-direction: column;
-            min-height: 0;
-            border-right: 1px solid var(--color-border);
-        }
-
-        .pane:last-child {
-            border-right: none;
-        }
-
-        .pane-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.5rem 1rem;
-            background: var(--color-bg-shaded);
-            border-bottom: 1px solid var(--color-border);
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--color-text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            flex-shrink: 0;
-        }
-
-        textarea {
-            flex: 1;
-            width: 100%;
-            padding: 1rem;
-            background: var(--color-white);
-            color: var(--color-text);
-            border: none;
-            resize: none;
-            font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
-            font-size: 0.875rem;
-            line-height: 1.6;
-            outline: none;
-            tab-size: 4;
-        }
-
-        textarea::placeholder {
-            color: var(--color-text-muted);
-        }
-
-        .result-frame {
-            flex: 1;
-            background: var(--color-white);
-        }
-
-        .result-frame .empty-state {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100%;
-            color: var(--color-text-muted);
-            font-size: 0.875rem;
-        }
-
-        /* Status bar */
-        #status {
-            padding: 0.5rem 1rem;
-            font-size: 0.8125rem;
-            font-weight: 500;
-            display: none;
-        }
-
-        #status.success {
-            background: var(--color-success-bg);
-            color: var(--color-success-text);
-        }
-
-        #status.error {
-            background: var(--color-error-bg);
-            color: var(--color-error-text);
-        }
-
-        #status.loading {
-            background: var(--color-loading-bg);
-            color: var(--color-loading-text);
-        }
-
-        /* Settings drawer */
-        .settings-drawer {
-            background: var(--color-bg-shaded);
-            border-top: 1px solid var(--color-border);
-            flex-shrink: 0;
-        }
-
-        .settings-drawer summary {
-            cursor: pointer;
-            padding: 0.625rem 1rem;
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--color-text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            list-style: none;
-            user-select: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .settings-drawer summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .settings-drawer summary::before {
-            content: '\25B8';
-            font-size: 0.6875rem;
-        }
-
-        .settings-drawer[open] summary::before {
-            content: '\25BE';
-        }
-
-        .settings-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
-            gap: 0.75rem 1.5rem;
-            padding: 0 1rem 1rem;
-        }
-
-        .setting-group {
-            border: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .setting-group legend {
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--color-accent);
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            margin-bottom: 0.75rem;
-            padding-bottom: 0.25rem;
-            border-bottom: 1px solid var(--color-border);
-            width: 100%;
-        }
-
-        .field {
-            margin-bottom: 0.5rem;
-        }
-
-        .field label {
-            display: block;
-            font-size: 0.75rem;
-            color: var(--color-text-muted);
-            margin-bottom: 0.25rem;
-        }
-
-        .field select,
-        .field input[type="number"] {
-            width: 100%;
-            padding: 0.3125rem 0.5rem;
-            background: var(--color-white);
-            border: 1px solid var(--color-border);
-            border-radius: 0.25rem;
-            font-size: 0.8125rem;
-            font-family: inherit;
-        }
-
-        .field select:focus,
-        .field input[type="number"]:focus {
-            border-color: var(--color-accent);
-            outline: none;
-            box-shadow: 0 0 0 0.125rem var(--color-accent-ring);
-        }
-
-        .field-check {
-            display: flex;
-            align-items: center;
-            gap: 0.375rem;
-            margin-bottom: 0.375rem;
-            font-size: 0.75rem;
-            color: var(--color-text-muted);
-        }
-
-        .field-check input[type="checkbox"] {
-            accent-color: var(--color-accent);
-        }
-
-        .settings-actions {
-            display: flex;
-            gap: 0.5rem;
-            padding: 0.25rem 1rem 1rem;
-        }
-
         /* About section */
         #about {
             padding: 3rem max(1.5rem, calc((100% - 70ch) / 2));
@@ -965,19 +630,6 @@
                 grid-template-columns: minmax(0, 1fr);
             }
 
-            .editor {
-                grid-template-columns: 1fr;
-            }
-
-            .pane {
-                border-right: none;
-                border-bottom: 1px solid var(--color-border);
-            }
-
-            .pane:first-child {
-                max-height: 40vh;
-            }
-
             header {
                 flex-wrap: wrap;
                 gap: 0.75rem;
@@ -1039,116 +691,32 @@
                 Forum
             </a>
         </nav>
-        <div class="header-actions">
-            <button onclick="clearInput()" class="btn-ghost">Clear</button>
-            <button onclick="convertToHtml()" class="btn-primary" id="convertBtn">Convert</button>
-        </div>
     </header>
 
     <main>
-        <div id="status" style="display: none;"></div>
-
-        <div class="editor">
-            <div class="pane">
-                <div class="pane-header">Input</div>
-                <textarea id="calcpadInput" placeholder="Enter Calcpad expressions..."></textarea>
-            </div>
-            <div class="pane">
-                <div class="pane-header">Result</div>
-                <div class="result-frame" id="resultFrame">
-                    <div class="empty-state">Enter code and press Convert</div>
+        <section>
+            <h2>What is CalcpadCE?</h2>
+            <div class="col-2 intro">
+                <div>
+                    <p>CalcpadCE is an open-source tool for mathematical and engineering calculations.
+                        Write your formulas in a simple, readable syntax and get beautifully rendered output with plots, diagrams, and formatted results in real time.
+                        For Desktop, Web and Visual Studio Code.</p>
+                    <p>This is a fork of the now <a href="#about">closed-source</a> Calcpad (March 2026).</p>
+                    <div class="intro-actions">
+                        <a href="editor.html" class="btn-download">Try it on the web <span aria-hidden="true">🧪</span></a>
+                        <a href="https://imartincei.github.io/CalcpadCE/" class="btn-download btn-secondary">View Documentation</a>
+                    </div>
                 </div>
-            </div>
-        </div>
-
-        <div class="resize-handle" id="resizeHandle" role="separator" aria-label="Resize editor panes" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" tabindex="0"></div>
-
-        <details class="settings-drawer">
-            <summary>Settings</summary>
-            <div class="settings-grid">
-                <fieldset class="setting-group">
-                    <legend>Math</legend>
-                    <div class="field">
-                        <label for="decimals">Decimal Places</label>
-                        <input type="number" id="decimals" min="0" max="15" value="6">
-                    </div>
-                    <div class="field">
-                        <label for="degrees">Angle Units</label>
-                        <select id="degrees">
-                            <option value="0">Radians</option>
-                            <option value="1">Degrees</option>
-                            <option value="2">Gradians</option>
-                        </select>
-                    </div>
-                    <label class="field-check"><input type="checkbox" id="isComplex"> Complex Numbers</label>
-                    <label class="field-check"><input type="checkbox" id="substitute" checked> Substitution</label>
-                    <label class="field-check"><input type="checkbox" id="formatEquations" checked> Format Equations</label>
-                </fieldset>
-
-                <fieldset class="setting-group">
-                    <legend>Plot</legend>
-                    <div class="field">
-                        <label for="colorScale">Color Scale</label>
-                        <select id="colorScale">
-                            <option value="Rainbow" selected>Rainbow</option>
-                            <option value="Gray">Gray</option>
-                            <option value="Terrain">Terrain</option>
-                            <option value="VioletToYellow">Violet to Yellow</option>
-                            <option value="Blues">Blues</option>
-                            <option value="BlueToRed">Blue to Red</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="lightDirection">Light Direction</label>
-                        <select id="lightDirection">
-                            <option value="NorthWest" selected>North West</option>
-                            <option value="North">North</option>
-                            <option value="NorthEast">North East</option>
-                            <option value="East">East</option>
-                            <option value="SouthEast">South East</option>
-                            <option value="South">South</option>
-                            <option value="SouthWest">South West</option>
-                            <option value="West">West</option>
-                        </select>
-                    </div>
-                    <label class="field-check"><input type="checkbox" id="shadows" checked> Shadows</label>
-                    <label class="field-check"><input type="checkbox" id="vectorGraphics"> Vector Graphics</label>
-                </fieldset>
-
-                <fieldset class="setting-group">
-                    <legend>Display</legend>
-                    <div class="field">
-                        <label for="theme">Theme</label>
-                        <select id="theme">
-                            <option value="light" selected>Light</option>
-                            <option value="dark">Dark</option>
-                        </select>
-                    </div>
-                </fieldset>
-            </div>
-            <div class="settings-actions">
-                <button onclick="resetSettings()" class="btn-ghost">Reset Settings</button>
-            </div>
-        </details>
-
-        <section class="col-2">
-            <div>
-                <h2>What is CalcpadCE?</h2>
-                <p>CalcpadCE is an open-source tool for mathematical and engineering calculations. Write your formulas in a simple, readable syntax and get beautifully rendered
-                    output with plots, diagrams, and formatted results — all in real time. For Desktop, Web and Visual Studio Code.</p>
-                <p>This is a fork of the now <a href="#about">closed-source</a> Calcpad (March 2026).</p>
-                <a href="https://imartincei.github.io/CalcpadCE/" class="btn-download">View Documentation</a>
-                <a href="https://imartincei.github.io/CalcpadCE/quick-reference.html" class="btn-download btn-secondary">Quick Reference</a>
-            </div>
-            <button command="show-modal" commandfor="enlarged-screenshot">
-                <img src="Sample.avif" loading="lazy" style="border-radius: 4px"
-                    alt="Enlarge: CalcpadCE showing rectangular slab analysis code alongside two color plots of bending moments" />
-            </button>
-            <dialog id="enlarged-screenshot" class="lightbox" aria-label="Enlarged CalcpadCE screenshot">
-                <button command="close" commandfor="enlarged-screenshot">
-                    <img src="Sample.avif" loading="lazy" alt="Close" />
+                <button command="show-modal" commandfor="enlarged-screenshot">
+                    <img src="Sample.avif" style="border-radius: 4px"
+                        alt="Enlarge: CalcpadCE showing rectangular slab analysis code alongside two color plots of bending moments" />
                 </button>
-            </dialog>
+                <dialog id="enlarged-screenshot" class="lightbox" aria-label="Enlarged CalcpadCE screenshot">
+                    <button command="close" commandfor="enlarged-screenshot">
+                        <img src="Sample.avif" loading="lazy" alt="Close" />
+                    </button>
+                </dialog>
+            </div>
         </section>
 
         <section class="highlights">
@@ -1185,7 +753,7 @@
                 </article>
                 <article>
                     <h3>Easier input forms with <code>#UI</code></h3>
-                    <p>Add dropdowns, checkboxes, radio buttons and editable grids. Use them inside conditions and loops, with or without units.</p>
+                    <p>Add dropdowns, checkboxes, radio buttons, and editable grids. Use them inside conditions and loops, with or without units.</p>
                     <figure class="form-preview">
                         <img src="v8/ui2.avif" width="926" height="236" loading="lazy" alt="Two #UI lines define a numeric input for a and a checkbox for b">
                         <img src="v8/ui1.avif" width="561" height="236" loading="lazy" alt="The form shows a set to 5 and a checked box labeled My checkbox">
@@ -1218,12 +786,13 @@
 
         <section class="examples">
             <h2>Examples</h2>
-            <p class="subtitle">Real worksheets across maths, physics and engineering. Click a thumbnail to enlarge, follow the link to open the live example.</p>
+            <p class="subtitle">Real worksheets across mathematics, physics, and engineering.
+                Click a thumbnail to enlarge, follow the link to open the live example.</p>
             <div class="col-2">
                 <div>
                     <h3>Getting Started</h3>
-                    <p>Write math the way you'd jot it on paper. No syntax to memorise, no formula editor to fight: variables, units and built-in constants just work, and every
-                        result updates the moment you change an input.</p>
+                    <p>Write math the way you'd jot it on paper.
+                        There is intuitive syntax, no formula editor to fight, variables, units and built-in constants just work, and every result updates the moment you change an input.</p>
                     <a href="https://imartincei.github.io/CalcpadCE/examples/getting-started.html#unit-conversion" class="inline-cta">View unit conversion examples and more</a>
                 </div>
                 <figure>
@@ -1236,7 +805,7 @@
                             <img src="getting-started.avif" loading="lazy" alt="Close" />
                         </button>
                     </dialog>
-                    <figcaption>Easy to use for simple math —</figcaption>
+                    <figcaption>Easy to use for simple math</figcaption>
                 </figure>
             </div>
 
@@ -1257,7 +826,7 @@
                             <img src="deep-beam-fea.avif" loading="lazy" alt="Close" />
                         </button>
                     </dialog>
-                    <figcaption>— Built for real-world engineering.</figcaption>
+                    <figcaption>Built for real-world engineering</figcaption>
                 </figure>
             </div>
 
@@ -1329,7 +898,7 @@
             <div class="col-2">
                 <div>
                     <h3>Browse All Examples</h3>
-                    <p>Over 200 ready-to-run examples cover structural and geotechnical engineering, mechanics, physics, maths and more. Open one, tweak the inputs, and make it
+                    <p>Over 200 ready-to-run examples cover structural and geotechnical engineering, mechanics, physics, mathematics, and more. Open one, tweak the inputs, and make it
                         yours.</p>
                     <a href="https://imartincei.github.io/CalcpadCE/examples/areas.html" class="inline-cta">All examples</a>
                 </div>
@@ -1397,6 +966,29 @@
             <p class="older-releases">Looking for CalcpadCE 7.x? View the <a href="https://github.com/imartincei/CalcpadCE/releases#release-v7.6.5">GitHub releases</a>.</p>
         </section>
 
+        <section id="why">
+            <h2>Why CalcpadCE?</h2>
+            <div class="col-2">
+                <div>
+                    <h3>Quality and testing</h3>
+                    <p>CalcpadCE is maintained by engineers who use it every day on real projects where safety is critical.
+                        We depend on its results ourselves, so we have every reason to keep its quality high.</p>
+                    <p>Every code change is checked by thousands of automated tests.
+                        We also compare the reports from hundreds of example calculations before and after each change, so any unexpected difference is flagged for review.</p>
+                    <p>While we are dedicated to providing a quality product, CalcpadCE is a free and open-source tool and is provided without warranty.
+                        As with any engineering tool, the engineer is responsible for verifying the results.</p>
+                </div>
+                <div>
+                    <h3>AI is optional</h3>
+                    <p>CalcpadCE is designed for people first.
+                        Every feature works, and is meant to be easy to use and understand, without AI.</p>
+                    <p>If you do want to use AI, CalcpadCE files are plain text, so language models can read and write them with little extra context.
+                        AI can help answer questions about the software, troubleshoot errors, generate diagrams, fill in inputs from external sources, and draft prototype calculations.
+                        Calculations remain readable and show each step, so you can check AI-generated work the same way you would check a colleague's.</p>
+                </div>
+            </div>
+        </section>
+
         <section>
             <h2>Join the Community</h2>
             <p class="subtitle">CalcpadCE is built by engineers, for engineers. Get involved, ask questions, or help shape the future of the project.</p>
@@ -1440,214 +1032,15 @@
         <section id="about">
             <h2>What Happened to the Original Calcpad?</h2>
             <p>Following a shift to a closed-source model by its original creator, the public GitHub repository for Calcpad was taken offline.</p>
-            <p>Our community stepped up to fork the project and continue its open-source development. We restored the final
-                open-source release to officially launch <strong>CalcpadCE</strong> as a free, community-driven continuation of the software.</p>
+            <p>Our community stepped up to fork the project to continue its open-source development.
+                <strong>CalcpadCE</strong> is a free, community-driven continuation of the software.</p>
             <p>Our collective goal is to maintain and grow this incredible tool, ensuring it remains freely available for the professionals who rely on it.</p>
-            <p>As we evolve the software, we are improving the core language by adding features like strings and keyword arguments to simplify complex coding. We are also focused
-                on modernizing the overall development experience with enhanced tooling, including dedicated editor extensions.</p>
+            <p>As we evolve the software, we are improving the core language by adding features like strings and keyword arguments to simplify complex coding.
+                We are also focused on modernizing and improving the user experience with enhanced tooling, more intuitive workflows, and flexible customization.</p>
             <p>Whether you want to contribute code, report issues, or simply spread the word &mdash; we invite you to join us and help CalcpadCE thrive!</p>
         </section>
 
         <script>
-            const apiBaseUrl = 'https://api.calcpad-ce.org';
-
-            let _lastLine = -1;
-            let _lastText = '';
-            let _convertTimer = null;
-            let _isConverting = false;
-
-            function getLineNumber(textarea) {
-                const text = textarea.value.substring(0, textarea.selectionStart);
-                return text.split('\n').length;
-            }
-
-            function onCursorMove() {
-                const textarea = document.getElementById('calcpadInput');
-                const currentLine = getLineNumber(textarea);
-                const currentText = textarea.value;
-                if (currentLine !== _lastLine && _lastLine !== -1 && currentText !== _lastText) {
-                    _lastLine = currentLine;
-                    _lastText = currentText;
-                    localStorage.setItem('calcpadInput', currentText);
-                    scheduleConvert();
-                } else {
-                    _lastLine = currentLine;
-                }
-            }
-
-            function scheduleConvert() {
-                if (_convertTimer) clearTimeout(_convertTimer);
-                _convertTimer = setTimeout(() => {
-                    if (!_isConverting) convertToHtml(true);
-                }, 300);
-            }
-
-            function showStatus(message, type) {
-                const statusDiv = document.getElementById('status');
-                statusDiv.textContent = message;
-                statusDiv.className = `status ${type}`;
-                statusDiv.style.display = 'block';
-
-                if (type === 'success' || type === 'error') {
-                    setTimeout(() => {
-                        statusDiv.style.display = 'none';
-                    }, 5000);
-                }
-            }
-
-            function clearStatus() {
-                document.getElementById('status').style.display = 'none';
-            }
-
-            function getSettingsFromForm() {
-                return {
-                    math: {
-                        decimals: parseInt(document.getElementById('decimals').value),
-                        degrees: parseInt(document.getElementById('degrees').value),
-                        isComplex: document.getElementById('isComplex').checked,
-                        substitute: document.getElementById('substitute').checked,
-                        formatEquations: document.getElementById('formatEquations').checked
-                    },
-                    plot: {
-                        colorScale: document.getElementById('colorScale').value,
-                        lightDirection: document.getElementById('lightDirection').value,
-                        shadows: document.getElementById('shadows').checked,
-                        vectorGraphics: document.getElementById('vectorGraphics').checked,
-                        isAdaptive: true,
-                        screenScaleFactor: 2.0
-                    },
-                    units: "m",
-                    output: {
-                        format: "html"
-                    }
-                };
-            }
-
-            function getTheme() {
-                return document.getElementById('theme').value;
-            }
-
-            async function convertToHtml(auto) {
-                const input = document.getElementById('calcpadInput').value.trim();
-
-                if (!input) return;
-
-                const convertBtn = document.getElementById('convertBtn');
-                const resultFrame = document.getElementById('resultFrame');
-
-                if (!auto) {
-                    convertBtn.disabled = true;
-                    convertBtn.textContent = 'Converting...';
-                }
-                _isConverting = true;
-
-                try {
-                    const settings = getSettingsFromForm();
-
-                    const requestBody = {
-                        content: input,
-                        settings: settings,
-                        theme: getTheme()
-                    };
-
-                    const response = await fetch(`${apiBaseUrl}/api/calcpad/convert`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify(requestBody)
-                    });
-
-                    if (!response.ok) {
-                        const errorText = await response.text();
-                        throw new Error(`HTTP ${response.status}: ${errorText}`);
-                    }
-
-                    const htmlContent = await response.text();
-
-                    const iframe = document.createElement('iframe');
-                    iframe.style.width = '100%';
-                    iframe.style.height = '100%';
-                    iframe.style.border = 'none';
-
-                    resultFrame.innerHTML = '';
-                    resultFrame.appendChild(iframe);
-
-                    iframe.contentDocument.open();
-                    iframe.contentDocument.write(htmlContent);
-                    iframe.contentDocument.close();
-
-                    localStorage.setItem('calcpadInput', input);
-
-                } catch (error) {
-                    console.error('Error:', error);
-
-                    const errorDiv = document.createElement('div');
-                    errorDiv.style.cssText = 'padding: 1.25rem; color: var(--color-error-text); background: var(--color-error-bg); border-left: 3px solid var(--color-accent); margin: 1rem;';
-                    errorDiv.innerHTML = '<strong>Error:</strong> ';
-                    errorDiv.appendChild(document.createTextNode(error.message));
-                    resultFrame.innerHTML = '';
-                    resultFrame.appendChild(errorDiv);
-                } finally {
-                    if (!auto) {
-                        convertBtn.disabled = false;
-                        convertBtn.textContent = 'Convert';
-                    }
-                    _isConverting = false;
-                }
-            }
-
-            function clearInput() {
-                document.getElementById('calcpadInput').value = '';
-                localStorage.removeItem('calcpadInput');
-                document.getElementById('resultFrame').innerHTML =
-                    '<div class="empty-state">Enter code and press Convert</div>';
-                clearStatus();
-            }
-
-            function resetSettings() {
-                document.getElementById('decimals').value = '6';
-                document.getElementById('degrees').value = '0';
-                document.getElementById('isComplex').checked = false;
-                document.getElementById('substitute').checked = true;
-                document.getElementById('formatEquations').checked = true;
-                document.getElementById('colorScale').value = 'Rainbow';
-                document.getElementById('lightDirection').value = 'NorthWest';
-                document.getElementById('shadows').checked = true;
-                document.getElementById('vectorGraphics').checked = false;
-                document.getElementById('theme').value = 'light';
-                saveSettings();
-                showStatus('Settings reset to defaults', 'success');
-                convertToHtml(true);
-            }
-
-            const settingIds = ['decimals', 'degrees', 'isComplex', 'substitute', 'formatEquations',
-                'colorScale', 'lightDirection', 'shadows', 'vectorGraphics', 'theme'];
-
-            function saveSettings() {
-                const settings = {};
-                settingIds.forEach(id => {
-                    const el = document.getElementById(id);
-                    settings[id] = el.type === 'checkbox' ? el.checked : el.value;
-                });
-                localStorage.setItem('calcpadSettings', JSON.stringify(settings));
-            }
-
-            function loadSettings() {
-                const stored = localStorage.getItem('calcpadSettings');
-                if (!stored) return;
-                try {
-                    const settings = JSON.parse(stored);
-                    settingIds.forEach(id => {
-                        const el = document.getElementById(id);
-                        if (id in settings) {
-                            if (el.type === 'checkbox') el.checked = settings[id];
-                            else el.value = settings[id];
-                        }
-                    });
-                } catch (e) { /* ignore corrupt data */ }
-            }
-
             function initDesktopDownloadSelector() {
                 const button = document.getElementById('desktopDownloadBtn');
                 const select = document.getElementById('desktopVariant');
@@ -1676,70 +1069,7 @@
                 select.addEventListener('change', applySelection);
             }
 
-            // Drag-to-resize editor
-            (function () {
-                const handle = document.getElementById('resizeHandle');
-                const editor = document.querySelector('.editor');
-                // Overlay to block iframes from stealing mouse events during drag
-                const overlay = document.createElement('div');
-                overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;cursor:ns-resize;display:none;';
-                document.body.appendChild(overlay);
-                // Restore saved height
-                const savedH = localStorage.getItem('calcpadEditorHeight');
-                if (savedH) editor.style.height = savedH;
-                let startY, startH;
-                handle.addEventListener('mousedown', function (e) {
-                    e.preventDefault();
-                    startY = e.clientY;
-                    startH = editor.offsetHeight;
-                    handle.classList.add('active');
-                    overlay.style.display = 'block';
-                    document.addEventListener('mousemove', onDrag);
-                    document.addEventListener('mouseup', stopDrag);
-                });
-                function onDrag(e) {
-                    const newH = Math.max(200, startH + e.clientY - startY);
-                    editor.style.height = newH + 'px';
-                    handle.setAttribute('aria-valuenow', Math.round(newH / window.innerHeight * 100));
-                }
-                function stopDrag() {
-                    handle.classList.remove('active');
-                    overlay.style.display = 'none';
-                    localStorage.setItem('calcpadEditorHeight', editor.style.height);
-                    document.removeEventListener('mousemove', onDrag);
-                    document.removeEventListener('mouseup', stopDrag);
-                }
-            })();
-
-            // Load saved input or default, and set up cursor tracking
-            window.onload = function () {
-                loadSettings();
-                initDesktopDownloadSelector();
-                const saved = localStorage.getItem('calcpadInput');
-                document.getElementById('calcpadInput').value = saved || 'L = 5m\nF = 5lbf/ft\nM = F*L^2/4\n\n1 + 1\n\nf(x) = x^2 - 5*x + 3\n$Plot{f(x) @ x = -1 : 6}';
-                convertToHtml(true);
-
-                const textarea = document.getElementById('calcpadInput');
-                _lastText = textarea.value;
-                textarea.addEventListener('keyup', onCursorMove);
-                textarea.addEventListener('mouseup', onCursorMove);
-
-                // Re-convert and save when any setting changes
-                settingIds.forEach(id => {
-                    document.getElementById(id).addEventListener('change', () => {
-                        saveSettings();
-                        convertToHtml(true);
-                    });
-                });
-            };
-
-            // Keyboard shortcut: Ctrl+Enter to convert
-            document.addEventListener('keydown', function (e) {
-                if (e.ctrlKey && e.key === 'Enter') {
-                    e.preventDefault();
-                    convertToHtml();
-                }
-            });
+            initDesktopDownloadSelector();
         </script>
 
     </main>
