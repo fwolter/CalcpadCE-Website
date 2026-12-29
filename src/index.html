@@ -72,21 +72,66 @@
             transition: var(--transition);
         }
 
-        .col-2.intro {
+        .hero {
+            padding: clamp(3rem, 6vw, 6rem) max(1.5rem, (100% - 74rem) / 2);
+            border-top: 0;
+            background: url("curves.svg") center bottom / 100% 100% no-repeat,
+                radial-gradient(ellipse at 86% 60%, #bfe7ff, transparent 53%),
+                linear-gradient(110deg, white 20%, #edf7ff);
+        }
+
+        .intro {
+            display: grid;
+            grid-template-columns: 0.88fr 1.12fr;
             align-items: center;
-            padding-top: 0;
+            gap: clamp(2rem, 4vw, 4rem);
+            font-size: 1.0625rem;
+            line-height: 1.6;
         }
 
         .intro p:first-child {
-            margin-top: 0;
-            font-size: 1.125rem;
-            font-weight: 600;
-            line-height: 1.45;
+            margin: 0 0 1.25rem;
+            font-size: clamp(2rem, 3.2vw, 2.75rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.12;
+            text-wrap: balance;
             color: var(--color-text-heading);
+        }
+
+        .intro p:first-child span {
+            color: var(--color-accent);
+        }
+
+        .intro p:first-child span,
+        .fork-note a {
+            white-space: nowrap;
+        }
+
+        .intro .fork-note {
+            margin: 1.125rem 0 0;
+            color: #53647a;
+            font-size: var(--font-small);
+            text-wrap: balance;
+        }
+
+        .intro>button {
+            min-width: 0;
+            border-radius: 0.625rem;
+            cursor: zoom-in;
+            box-shadow: 0 1.5rem 3.5rem -1rem #00478240, 0 0.25rem 0.875rem #00478212;
+            transition: box-shadow 0.2s;
+        }
+
+        .intro>button:hover {
+            box-shadow: 0 1.5rem 3.5rem -1rem #00478265, 0 0.25rem 0.875rem #00478220;
         }
 
         .intro>button img {
             display: block;
+            width: 100%;
+            height: auto;
+            border-radius: inherit;
         }
 
         .intro-actions {
@@ -99,6 +144,17 @@
         .intro-actions .btn-download {
             margin-top: 0;
             align-self: stretch;
+            justify-content: center;
+            border-radius: 0.625rem;
+        }
+
+        .intro-actions .btn-download:first-child {
+            background: var(--color-accent);
+            box-shadow: 0 0.25rem 0.75rem #006db030;
+        }
+
+        .intro-actions .btn-download:first-child:hover {
+            background: #00538a;
         }
 
         .intro-actions .btn-secondary {
@@ -132,9 +188,9 @@
         }
 
         .btn-secondary {
-            background: transparent;
+            background: var(--color-white);
             color: var(--color-text);
-            border: 1px solid var(--color-border);
+            border: 1px solid #bacdde;
         }
 
         section:nth-of-type(even) {
@@ -171,22 +227,17 @@
             gap: 2rem;
         }
 
-        .col-2>button img,
         .examples img,
         .large-number {
             width: 100%;
+            border: 1px solid var(--color-border);
             border-radius: 0.5rem;
             box-shadow: 0 0.25rem 2rem oklch(0% 0 0 / 0.09);
             cursor: pointer;
             transition: border-color 0.15s, box-shadow 0.15s;
         }
 
-        .examples img,
-        .large-number {
-            border: 1px solid var(--color-border);
-        }
-
-        .col-2 img:hover,
+        .examples img:hover,
         .large-number:hover {
             box-shadow: 0 0.25rem 2rem oklch(0% 0 0 / 0.15);
         }
@@ -200,11 +251,6 @@
             font-weight: bold;
             color: var(--color-text);
             aspect-ratio: 16 / 9;
-        }
-
-
-        .col-2 dialog img {
-            cursor: zoom-out;
         }
 
         .examples .col-2 {
@@ -247,6 +293,7 @@
         }
 
         .lightbox img {
+            cursor: zoom-out;
             max-width: 90vw;
             max-height: 90vh;
             border-radius: 0.7rem;
@@ -622,6 +669,23 @@
         }
 
         /* Responsive */
+        @media (max-width: 56em) {
+            .hero {
+                padding-inline: max(1.5rem, (100% - 40rem) / 2);
+                background-size: 160% 58%, auto, auto;
+            }
+
+            .intro {
+                grid-template-columns: 1fr;
+                text-align: center;
+                font-size: 1rem;
+            }
+
+            .intro-actions {
+                justify-content: center;
+            }
+        }
+
         @media (max-width: 48em) {
             .examples .col-2>a {
                 flex: 0 0 92%;
@@ -655,6 +719,10 @@
         }
 
         @media (max-width: 30em) {
+            .intro p:first-child {
+                font-size: clamp(1.625rem, 7.5vw, 2rem);
+            }
+
             .nav-links {
                 display: grid;
                 grid-template-columns: auto 1fr;
@@ -667,6 +735,12 @@
 
             .footer-cols {
                 grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 24em) {
+            .intro-actions .btn-download {
+                width: 100%;
             }
         }
     </style>
@@ -713,19 +787,19 @@
     </header>
 
     <main>
-        <section aria-label="About CalcpadCE">
-            <div class="col-2 intro">
+        <section class="hero" aria-label="About CalcpadCE">
+            <div class="intro">
                 <div>
-                    <p>CalcpadCE is a free, open-source tool for mathematical and engineering calculations.</p>
+                    <p>CalcpadCE is a free, <span>open-source</span> tool for mathematical and engineering calculations.</p>
                     <p>Write your formulas in a simple, readable syntax and get beautifully rendered output with plots, diagrams, and formatted results in real time.</p>
-                    <p>This is a fork of the now <a href="#about">closed-source</a> Calcpad (March 2026).</p>
                     <div class="intro-actions">
                         <a href="#downloads" class="btn-download">Download <span aria-hidden="true">&#x2B07;&#xFE0E;</span></a>
                         <a href="editor.html" class="btn-download btn-secondary">Try the web demo <span aria-hidden="true">🧪</span></a>
                     </div>
+                    <p class="fork-note">This is a fork of the now <a href="#about">closed-source</a> Calcpad (March&nbsp;2026).</p>
                 </div>
                 <button command="show-modal" commandfor="enlarged-screenshot">
-                    <img src="Sample.avif" style="border-radius: 4px"
+                    <img src="Sample.avif" width="2385" height="1462" fetchpriority="high"
                         alt="Enlarge: CalcpadCE showing rectangular slab analysis code alongside two color plots of bending moments" />
                 </button>
                 <dialog id="enlarged-screenshot" class="lightbox" aria-label="Enlarged CalcpadCE screenshot">
