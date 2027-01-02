@@ -654,6 +654,7 @@
         }
 
         #downloads {
+            container-type: inline-size;
             position: relative;
             isolation: isolate;
             background: radial-gradient(ellipse at 30% 65%, #d9efff, transparent 62%), #f5faff;
@@ -662,6 +663,12 @@
 
         #downloads::before {
             background-position: 8% top, 85% bottom, 90% 5%, center, center;
+        }
+
+        @container (width < calc(2 * 360px + 1.25rem)) {
+            #downloads::before {
+                background-size: 17rem auto, 0 0, 0 0, 3rem 3rem, 3rem 3rem;
+            }
         }
 
         #downloads h2 {
