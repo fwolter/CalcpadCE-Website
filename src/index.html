@@ -130,7 +130,8 @@
             transition: box-shadow 0.2s;
         }
 
-        .hero::before {
+        .hero::before,
+        #downloads::before {
             content: "";
             position: absolute;
             z-index: -1;
@@ -653,8 +654,14 @@
         }
 
         #downloads {
+            position: relative;
+            isolation: isolate;
             background: radial-gradient(ellipse at 30% 65%, #d9efff, transparent 62%), #f5faff;
             padding-block: clamp(2.5rem, 5vw, 4rem);
+        }
+
+        #downloads::before {
+            background-position: 8% top, 85% bottom, 90% 5%, center, center;
         }
 
         #downloads h2 {
@@ -737,6 +744,55 @@
         :root:has(option[data-os="linux"]:checked) .windows,
         :root:has(option[data-os="windows"]:checked) .linux {
             display: none;
+        }
+
+        .winget {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem 2rem;
+            margin-top: 2.25rem;
+        }
+
+        .winget svg {
+            color: var(--color-accent);
+        }
+
+        .winget-command {
+            min-width: 0;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+            border-radius: 0.875rem;
+            background: #0b182b;
+            box-shadow: 0 0.875rem 1.75rem -0.625rem #003e7266;
+            color: #eef6ff;
+            font-family: Consolas, monospace;
+            font-size: 0.9375rem;
+            text-align: left;
+        }
+
+        .winget-command code {
+            font: inherit;
+            overflow-wrap: anywhere;
+        }
+
+        .winget-command button {
+            background: #71edbb;
+            color: #0b182b;
+            padding: 0.5rem;
+        }
+
+        .winget-command svg {
+            display: block;
+            color: inherit;
+        }
+
+        .winget-command button:hover {
+            background: #a4ffda;
         }
 
         .older-releases {
@@ -1072,6 +1128,13 @@
             }
         }
 
+        @media (max-width: 44em) {
+            .winget-command {
+                gap: 0.625rem;
+                font-size: 0.875rem;
+            }
+        }
+
         @media (max-width: 22.5em) {
             #downloads {
                 padding-inline: 1rem;
@@ -1278,6 +1341,23 @@
 
         <section id="downloads">
             <h2>Download CalcpadCE <span>v{{VERSION}}</span></h2>
+            <div class="windows winget">
+                <h3>
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="3"/>
+                        <path d="m6 9 3 3-3 3m6 0h5"/>
+                    </svg>
+                    Install with WinGet
+                </h3>
+                <div class="winget-command">
+                    <code>winget install -e --id Imartincei.CalcpadCE</code>
+                    <button type="button" id="copyWinget" aria-label="Copy WinGet command" title="Copy WinGet command" aria-live="polite" hidden>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 9h12v12H9zM15 5V3H3v12h2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
             <div class="col-2">
                 <div class="card desktop-downloads">
                     <h3><img src="icons/logo.svg" width="40" height="40" alt="">Desktop app</h3>
@@ -1484,6 +1564,33 @@
             }
 
             initDesktopDownloadSelector();
+
+            if (navigator.clipboard) {
+                const copy = document.getElementById('copyWinget');
+                const command = document.querySelector('.winget-command code');
+                const icon = copy.querySelector('path');
+                const copyPath = icon.getAttribute('d');
+                const copyLabel = copy.title;
+                let resetIcon;
+
+                function showIcon(path, label) {
+                    icon.setAttribute('d', path);
+                    copy.title = label;
+                    copy.setAttribute('aria-label', label);
+                }
+
+                copy.hidden = false;
+                copy.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(command.textContent);
+                        showIcon('M5 12l5 5L20 7', 'Copied!');
+                    } catch {
+                        showIcon('M6 6l12 12M18 6L6 18', 'Copy failed');
+                    }
+                    clearTimeout(resetIcon);
+                    resetIcon = setTimeout(() => showIcon(copyPath, copyLabel), 2000);
+                });
+            }
         </script>
 
     </main>
